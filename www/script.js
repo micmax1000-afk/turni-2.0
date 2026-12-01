@@ -303,7 +303,11 @@ function mostraVersioneApp(){
   const box = document.getElementById('versioneAppTesto');
   if(!box) return;
   fetch('manifest.json').then(r => r.json()).then(m => {
-    if(m && m.version) box.textContent = `Versione ${m.version}`;
+    if(m && m.version){
+      box.textContent = `Versione ${m.version}`;
+      const anche = document.getElementById('versioneInfoFonti');
+      if(anche) anche.textContent = `Versione ${m.version}`;
+    }
   }).catch(() => {});
 }
 
@@ -2890,6 +2894,14 @@ function apriPaginaBackupV4(apri){
   el('paginaBackupV4').hidden = !apri;
   window.scrollTo(0, 0);
 }
+// Pagina “Info e fonti”: cosa c’è da sapere sull’app (non ufficiale) e da dove arrivano i valori.
+function apriPaginaInfoFonti(apri){
+  const sez = el('sezioneAltro');
+  if(!sez) return;
+  sez.classList.toggle('mostra-info', apri);
+  el('paginaInfoFonti').hidden = !apri;
+  window.scrollTo(0, 0);
+}
 function aggiornaRiassuntiAltroV4(){
   const t = el('descrizioneTema'), a = el('descrizioneAccento'), r = el('riassuntoTemaColore');
   if(r && t && a) r.textContent = `${t.textContent} · ${a.textContent}`;
@@ -2908,6 +2920,8 @@ function inizializzaAltroV4(){
   });
   on('settingsBackupV4', 'click', () => apriPaginaBackupV4(true));
   on('btnChiudiBackupV4', 'click', () => apriPaginaBackupV4(false));
+  on('settingsInfoFonti', 'click', () => apriPaginaInfoFonti(true));
+  on('btnChiudiInfoFonti', 'click', () => apriPaginaInfoFonti(false));
   // I riassunti seguono da soli i testi che l'app già aggiorna (tema, colore, ultimo backup).
   const osserva = id => { const n = el(id); if(n && window.MutationObserver) new MutationObserver(aggiornaRiassuntiAltroV4).observe(n, { childList: true, characterData: true, subtree: true }); };
   ['descrizioneTema', 'descrizioneAccento', 'statoBackup'].forEach(osserva);

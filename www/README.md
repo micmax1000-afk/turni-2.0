@@ -16,7 +16,7 @@ App **PWA** per la gestione personale di turni, assenze e simulazione cedolino, 
 - **Prossimo turno** e **riepilogo mensile** sempre visibili sopra il calendario
 - **Assenze** — saldi personalizzabili (congedo, permesso breve, ecc.), con riporto ferie automatico
 - **Cedolino simulato** — competenze, stima fiscale e netto indicativo
-- **Tabelle ufficiali personalizzabili** — stipendi, indennità, straordinario, **IRPEF nazionale** e
+- **Tabelle economiche personalizzabili** — stipendi, indennità, straordinario, **IRPEF nazionale** e
   **addizionale regionale** (per la regione impostata in Anagrafica) modificabili da Impostazioni → Tabelle
 - **Colori turni** — personalizzabili per categoria (colore su tutta la casella)
 - **Backup** — export/import JSON locale; opzione backup Google Drive
