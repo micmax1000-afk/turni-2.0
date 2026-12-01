@@ -8,7 +8,8 @@ name: Controlli automatici
 
 jobs:
   controlli:
-    runs-on: ubuntu-latest
+    # ubuntu-24.04 fisso: su ubuntu-latest (26.04) Playwright 1.56.1 non sa installare il browser
+    runs-on: ubuntu-24.04
     steps:
       - name: Scarica il codice
         uses: actions/checkout@v4

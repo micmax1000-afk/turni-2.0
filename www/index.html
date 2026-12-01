@@ -885,7 +885,7 @@
 <div id="vistaTabelle" hidden>
   <section class="scheda" id="sezioneTabelle">
     <div class="intestazione-scheda testa-v4">
-      <div><h2>Tabelle ufficiali</h2><p class="sotto-v4" id="statoSalvataggioTabelle">Stipendi, indennità e aliquote usati nei calcoli</p></div>
+      <div><h2>Tabelle economiche</h2><p class="sotto-v4" id="statoSalvataggioTabelle">Stipendi, indennità e aliquote usati nei calcoli</p></div>
       <button class="btn-icona tondo-v4" id="btnChiudiTabelle" title="Torna ad Altro" aria-label="Torna ad Altro">✕</button>
     </div>
     <div id="corpoTabelle"></div>
@@ -1129,13 +1129,14 @@
           </div>
         </div>
         </div>
-        <button type="button" class="riga-strumento-turni" id="settingsTabelle"><span>📊</span><i>Tabelle ufficiali<small>Stipendi, indennità, aliquote</small></i><b>›</b></button>
+        <button type="button" class="riga-strumento-turni" id="settingsTabelle"><span>📊</span><i>Tabelle economiche<small>Stipendi, indennità, aliquote</small></i><b>›</b></button>
         </div>
       </div>
       <p class="strumenti-turni-titolo">Dati e aiuto</p>
       <div class="lista-strumenti-turni">
         <button type="button" class="riga-strumento-turni" id="settingsBackupV4"><span>💾</span><i>Backup<small id="riassuntoBackupV4">Sul telefono e su Google Drive</small></i><b>›</b></button>
-        <a class="riga-strumento-turni" id="linkGuida" href="https://micmax-apps.netlify.app/guida-turni.html" target="_blank" rel="noopener"><span>📖</span><i>Guida all'app<small>Come si usa, passo per passo</small></i><b>↗</b></a>
+        <button type="button" class="riga-strumento-turni" id="settingsInfoFonti"><span>ⓘ</span><i>Info e fonti<small>App non ufficiale e da dove arrivano i dati</small></i><b>›</b></button>
+        <a class="riga-strumento-turni" id="linkGuida" href="https://progetti.creationstudio.workers.dev/guida-turni.html" target="_blank" rel="noopener"><span>📖</span><i>Guida all'app<small>Come si usa, passo per passo</small></i><b>↗</b></a>
         <button type="button" class="riga-strumento-turni" id="settingsSegnala"><span>💬</span><i>Segnala un problema o un'idea<small>Scrivi allo sviluppatore</small></i><b>›</b></button>
         <button type="button" class="riga-strumento-turni" id="btnInstallaAppV23" hidden><span>📲</span><i>Installa l'app<small>Aggiungila alla schermata Home</small></i><b>›</b></button>
       </div>
@@ -1147,12 +1148,31 @@
         <div class="intestazione-scheda testa-v4"><div><h2>Backup</h2><p class="sotto-v4">I dati stanno solo sul telefono: salvali ogni tanto</p></div><button type="button" class="btn-icona tondo-v4" id="btnChiudiBackupV4" aria-label="Torna ad Altro">✕</button></div>
         <div id="impostazioniBackupContainer"></div>
       </div>
+      <div id="paginaInfoFonti" hidden>
+        <div class="intestazione-scheda testa-v4"><div><h2>Info e fonti</h2></div><button type="button" class="btn-icona tondo-v4" id="btnChiudiInfoFonti" aria-label="Torna ad Altro">✕</button></div>
+        <p class="info-fonti-testo">App indipendente e non ufficiale. Non rappresenta e non è affiliata né approvata dalla Polizia di Stato, dal Ministero dell’Interno, da NoiPA o da altri enti governativi. I calcoli sono stime indicative: fa fede solo il cedolino ufficiale.</p>
+        <p class="info-fonti-sezione">Da dove arrivano i valori</p>
+        <div class="lista-tabelle-v4">
+          <div class="riga-tabelle-v4 info-fonti-riga"><i>D.P.R. 24 marzo 2025, n. 53<small>Recepimento accordo 2022–2024: stipendi, straordinario, indennità</small></i></div>
+          <div class="riga-tabelle-v4 info-fonti-riga"><i>Ipotesi di accordo comparto Sicurezza-Difesa 2025–2027<small>Firmata il 15 luglio 2026</small></i></div>
+          <div class="riga-tabelle-v4 info-fonti-riga"><i>Accordo FESI 2025<small>Cambio turno, produttività collettiva</small></i></div>
+          <div class="riga-tabelle-v4 info-fonti-riga"><i>Legge 199/2025, Bilancio 2026<small>IRPEF e detrazioni lavoro dipendente</small></i></div>
+          <div class="riga-tabelle-v4 info-fonti-riga"><i>D.Lgs. 95/2017 art. 45 c. 2, oggi art. 214 TUIR<small>Riduzione IRPEF</small></i></div>
+          <div class="riga-tabelle-v4 info-fonti-riga"><i>Agenzia delle Entrate<small>Risposta n. 173/2026</small></i></div>
+          <div class="riga-tabelle-v4 info-fonti-riga"><i>Contributi<small>Circolari NoiPA e Difesa</small></i></div>
+          <a class="riga-tabelle-v4" href="https://progetti.creationstudio.workers.dev/tabelle-turni.html" target="_blank" rel="noopener"><i>Elenco completo con link</i><b>↗</b></a>
+          <a class="riga-tabelle-v4" href="https://www.normattiva.it/" target="_blank" rel="noopener"><i>Norme su Normattiva</i><b>↗</b></a>
+        </div>
+        <p class="info-fonti-sezione">Responsabilità</p>
+        <p class="info-fonti-testo">I valori possono contenere errori o non essere aggiornati. L’autore declina ogni responsabilità per incongruenze o danni derivanti dall’uso dell’app.</p>
+        <p class="piede-altro"><a href="https://progetti.creationstudio.workers.dev/privacy-turni.html" target="_blank" rel="noopener">Informativa sulla privacy</a> · <span id="versioneInfoFonti"></span></p>
+      </div>
       <div id="impostazioniBackupPanel" hidden>
         <p class="sotto-titolo">Sezioni backup spostate qui sotto.</p>
         <button type="button" class="btn-secondario" id="btnChiudiSettingsBackup">Chiudi</button>
       </div>
     </section>
-    <p class="piede-altro"><a href="https://micmax-apps.netlify.app/privacy-turni.html" target="_blank" rel="noopener" id="linkPrivacy">Informativa sulla privacy</a> · <span id="versioneAppTesto"></span></p>
+    <p class="piede-altro"><a href="https://progetti.creationstudio.workers.dev/privacy-turni.html" target="_blank" rel="noopener" id="linkPrivacy">Informativa sulla privacy</a> · <span id="versioneAppTesto"></span></p>
   </div>
 
   <div id="toastContainer" class="toast-container toast-container-v20" aria-live="polite"></div>

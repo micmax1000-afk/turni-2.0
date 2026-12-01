@@ -303,7 +303,11 @@ function mostraVersioneApp(){
   const box = document.getElementById('versioneAppTesto');
   if(!box) return;
   fetch('manifest.json').then(r => r.json()).then(m => {
-    if(m && m.version) box.textContent = `Versione ${m.version}`;
+    if(m && m.version){
+      box.textContent = `Versione ${m.version}`;
+      const anche = document.getElementById('versioneInfoFonti');
+      if(anche) anche.textContent = `Versione ${m.version}`;
+    }
   }).catch(() => {});
 }
 
@@ -2890,6 +2894,14 @@ function apriPaginaBackupV4(apri){
   el('paginaBackupV4').hidden = !apri;
   window.scrollTo(0, 0);
 }
+// Pagina “Info e fonti”: cosa c’è da sapere sull’app (non ufficiale) e da dove arrivano i valori.
+function apriPaginaInfoFonti(apri){
+  const sez = el('sezioneAltro');
+  if(!sez) return;
+  sez.classList.toggle('mostra-info', apri);
+  el('paginaInfoFonti').hidden = !apri;
+  window.scrollTo(0, 0);
+}
 function aggiornaRiassuntiAltroV4(){
   const t = el('descrizioneTema'), a = el('descrizioneAccento'), r = el('riassuntoTemaColore');
   if(r && t && a) r.textContent = `${t.textContent} · ${a.textContent}`;
@@ -2908,6 +2920,8 @@ function inizializzaAltroV4(){
   });
   on('settingsBackupV4', 'click', () => apriPaginaBackupV4(true));
   on('btnChiudiBackupV4', 'click', () => apriPaginaBackupV4(false));
+  on('settingsInfoFonti', 'click', () => apriPaginaInfoFonti(true));
+  on('btnChiudiInfoFonti', 'click', () => apriPaginaInfoFonti(false));
   // I riassunti seguono da soli i testi che l'app già aggiorna (tema, colore, ultimo backup).
   const osserva = id => { const n = el(id); if(n && window.MutationObserver) new MutationObserver(aggiornaRiassuntiAltroV4).observe(n, { childList: true, characterData: true, subtree: true }); };
   ['descrizioneTema', 'descrizioneAccento', 'statoBackup'].forEach(osserva);
@@ -4142,8 +4156,8 @@ function inizializzaEsportaCalendario(){
 // Una volta a settimana (se c'è rete) l'app legge il file pubblico turni/tabelle.json sul sito e, se
 // ha una versione più nuova, aggiorna i valori ufficiali. Non invia nulla. Le modifiche fatte a mano
 // dall'utente restano (sono salvate a parte). Senza rete o con un file non valido non cambia niente.
-const URL_TABELLE_SITO = 'https://micmax-apps.netlify.app/turni/tabelle.json';
-const URL_PAGINA_TABELLE = 'https://micmax-apps.netlify.app/tabelle-turni.html';
+const URL_TABELLE_SITO = 'https://progetti.creationstudio.workers.dev/turni/tabelle.json';
+const URL_PAGINA_TABELLE = 'https://progetti.creationstudio.workers.dev/tabelle-turni.html';
 const CHIAVE_TABELLE_SITO_CONTROLLO = 'simCedolino_tabelleSitoControllo_v1';
 function tabelleSitoValide(j){
   if(!j || j.formato !== 1 || typeof j.versione !== 'string' || !j.tabelle || typeof j.tabelle !== 'object') return false;
@@ -4222,7 +4236,7 @@ function scegliAccento(a){
 
 // ===================== Segnala un problema o un'idea =====================
 // Apre l'app email con oggetto e testo già scritti. Nessun dato dei turni viene inviato.
-const EMAIL_ASSISTENZA = 'mic.max.1000@gmail.com';
+const EMAIL_ASSISTENZA = 'creationstudioapp@gmail.com';
 let tipoSegnalazione = 'Problema';
 let versioneAppSegnala = '';
 function infoAppSegnalazione(){

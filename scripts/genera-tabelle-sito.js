@@ -73,7 +73,7 @@ a{color:#2E4A8F}
 <div class="ind"><span>IRPEF</span><b>${T.irpefScaglioni.map(s => s.aliquota + '%').join(' · ')}</b><small>Scaglioni: fino a 28.000 € · fino a 50.000 € · oltre</small></div>
 <div class="ind"><span>Detassazione accessorie</span><b>${T.aliquotaDetassazioneAccessori} %</b><small>Fino a ${e(T.sogliaDetassazioneAccessoriAnnua)} l'anno di indennità</small></div>
 <div class="ind"><span>Detrazione lavoro dipendente</span><b>${e(T.detrazioneLavoroMensile)} /mese</b></div>
-<div class="ind"><span>Addizionale regionale</span><b>per regione</b><small>Tabella completa nell'app, in Altro → Tabelle ufficiali</small></div>
+<div class="ind"><span>Addizionale regionale</span><b>per regione</b><small>Tabella completa nell'app, in Altro → Tabelle economiche</small></div>
 </div>
 <h2 id="fonti">Fonti</h2>
 <ul class="fonti"><li>D.P.R. 24 marzo 2025, n. 53 — recepimento accordo 2022–2024 (stipendi, indennità pensionabile, straordinario)</li><li>Ipotesi di accordo comparto Sicurezza-Difesa 2025–2027, firmata il 15 luglio 2026 (valori 2027 proiettati)</li><li>SIULP — schede sul trattamento economico accessorio</li><li>Accordo FESI 2025 (cambio turno, produttività collettiva)</li><li>Legge di Bilancio 2026 (IRPEF)</li></ul>
@@ -83,6 +83,6 @@ a{color:#2E4A8F}
 fs.writeFileSync(path.join(sito, 'tabelle-turni.html'), html);
 fs.mkdirSync(path.join(sito, 'turni'), { recursive: true });
 const json = { formato: 1, versione: D.VERSIONE_TABELLE, aggiornato: D.AGGIORNAMENTO_TABELLE,
-  nota: process.argv[3] || '', fonte: 'https://micmax-apps.netlify.app/tabelle-turni.html', tabelle: T };
+  nota: process.argv[3] || '', fonte: 'https://progetti.creationstudio.workers.dev/tabelle-turni.html', tabelle: T };
 fs.writeFileSync(path.join(sito, 'turni', 'tabelle.json'), JSON.stringify(json, null, 1) + '\n');
 console.log('Scritti tabelle-turni.html e turni/tabelle.json, versione', D.VERSIONE_TABELLE);
