@@ -1,3 +1,4 @@
 <it-IT>
-• Calendario: i mesi in alto sono scritti tutti allo stesso modo (tutti interi o tutti abbreviati) e con la stessa grandezza
+• Nuova pagina «Info e fonti» in Altro: da dove arrivano i dati dell'app
+• La voce «Tabelle ufficiali» ora si chiama «Tabelle economiche»
 </it-IT>
