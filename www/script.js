@@ -4156,8 +4156,8 @@ function inizializzaEsportaCalendario(){
 // Una volta a settimana (se c'è rete) l'app legge il file pubblico turni/tabelle.json sul sito e, se
 // ha una versione più nuova, aggiorna i valori ufficiali. Non invia nulla. Le modifiche fatte a mano
 // dall'utente restano (sono salvate a parte). Senza rete o con un file non valido non cambia niente.
-const URL_TABELLE_SITO = 'https://micmax-apps.netlify.app/turni/tabelle.json';
-const URL_PAGINA_TABELLE = 'https://micmax-apps.netlify.app/tabelle-turni.html';
+const URL_TABELLE_SITO = 'https://progetti.creationstudio.workers.dev/turni/tabelle.json';
+const URL_PAGINA_TABELLE = 'https://progetti.creationstudio.workers.dev/tabelle-turni.html';
 const CHIAVE_TABELLE_SITO_CONTROLLO = 'simCedolino_tabelleSitoControllo_v1';
 function tabelleSitoValide(j){
   if(!j || j.formato !== 1 || typeof j.versione !== 'string' || !j.tabelle || typeof j.tabelle !== 'object') return false;
@@ -4236,7 +4236,7 @@ function scegliAccento(a){
 
 // ===================== Segnala un problema o un'idea =====================
 // Apre l'app email con oggetto e testo già scritti. Nessun dato dei turni viene inviato.
-const EMAIL_ASSISTENZA = 'mic.max.1000@gmail.com';
+const EMAIL_ASSISTENZA = 'creationstudioapp@gmail.com';
 let tipoSegnalazione = 'Problema';
 let versioneAppSegnala = '';
 function infoAppSegnalazione(){

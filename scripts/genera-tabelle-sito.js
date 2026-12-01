@@ -83,6 +83,6 @@ a{color:#2E4A8F}
 fs.writeFileSync(path.join(sito, 'tabelle-turni.html'), html);
 fs.mkdirSync(path.join(sito, 'turni'), { recursive: true });
 const json = { formato: 1, versione: D.VERSIONE_TABELLE, aggiornato: D.AGGIORNAMENTO_TABELLE,
-  nota: process.argv[3] || '', fonte: 'https://micmax-apps.netlify.app/tabelle-turni.html', tabelle: T };
+  nota: process.argv[3] || '', fonte: 'https://progetti.creationstudio.workers.dev/tabelle-turni.html', tabelle: T };
 fs.writeFileSync(path.join(sito, 'turni', 'tabelle.json'), JSON.stringify(json, null, 1) + '\n');
 console.log('Scritti tabelle-turni.html e turni/tabelle.json, versione', D.VERSIONE_TABELLE);
