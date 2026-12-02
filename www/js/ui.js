@@ -121,7 +121,7 @@ function mostraScheda(nome){
   if(nome === 'sequenza') renderSequenza();
   if(nome === 'turni' && typeof renderModelliTabTurni === 'function') renderModelliTabTurni();
   if(nome === 'statistiche' || nome === 'report'){ const a=el('campoAnnoStatistiche'); if(a && !a.value) a.value=new Date().getFullYear(); renderStatistiche(); if(typeof aggiornaRiepilogoMensile === 'function') aggiornaRiepilogoMensile(); if(typeof applicaVisibilitaReportBlocchi === 'function') applicaVisibilitaReportBlocchi(); }
-  if(nome === 'impostazioni' || nome === 'altro'){ inizializzaImpostazioni(); if(typeof aggiornaRiassuntoAssenzeAltro === 'function') aggiornaRiassuntoAssenzeAltro(); if(typeof aggiornaRiassuntoAnagraficaAltro === 'function') aggiornaRiassuntoAnagraficaAltro(); if(typeof controllaNotifichePromemoriaTurno === 'function') controllaNotifichePromemoriaTurno(); if(typeof apriPaginaBackupV4 === 'function') apriPaginaBackupV4(false); if(typeof apriPaginaInfoFonti === 'function') apriPaginaInfoFonti(false); if(typeof aggiornaRiassuntiAltroV4 === 'function') aggiornaRiassuntiAltroV4(); }
+  if(nome === 'impostazioni' || nome === 'altro'){ inizializzaImpostazioni(); if(typeof aggiornaRiassuntoAssenzeAltro === 'function') aggiornaRiassuntoAssenzeAltro(); if(typeof aggiornaRiassuntoAnagraficaAltro === 'function') aggiornaRiassuntoAnagraficaAltro(); if(typeof controllaNotifichePromemoriaTurno === 'function') controllaNotifichePromemoriaTurno(); if(typeof apriPaginaBackupV4 === 'function') apriPaginaBackupV4(false); if(typeof apriPaginaInfoV4 === 'function') apriPaginaInfoV4(false); if(typeof aggiornaRiassuntiAltroV4 === 'function') aggiornaRiassuntiAltroV4(); }
   window.scrollTo({ top:0, behavior:'instant' });
 }
 
