@@ -70,7 +70,14 @@ jobs:
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
-        run: ./gradlew bundleRelease
+        # Maven Central a volte risponde 429: si riprova qualche volta prima di mollare.
+        run: |-
+          for tentativo in 1 2 3; do
+            if ./gradlew bundleRelease; then break; fi
+            if [ "$tentativo" = 3 ]; then exit 1; fi
+            echo "Build fallita (tentativo $tentativo), riprovo tra 30 secondi…"
+            sleep 30
+          done
 
       - name: Compila anche l'APK firmato (per installarla/provarla direttamente sul telefono)
         working-directory: android
@@ -79,7 +86,14 @@ jobs:
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
-        run: ./gradlew assembleRelease
+        # Maven Central a volte risponde 429: si riprova qualche volta prima di mollare.
+        run: |-
+          for tentativo in 1 2 3; do
+            if ./gradlew assembleRelease; then break; fi
+            if [ "$tentativo" = 3 ]; then exit 1; fi
+            echo "Build fallita (tentativo $tentativo), riprovo tra 30 secondi…"
+            sleep 30
+          done
 
       - name: Carica AAB e APK come risultato di questa esecuzione
         uses: actions/upload-artifact@v4
