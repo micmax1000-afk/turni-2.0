@@ -1,4 +1,5 @@
 <it-IT>
-• Nuova pagina «Info e fonti» in Altro: da dove arrivano i dati dell'app
+• La pagina «Info e fonti» è più completa: avviso app non ufficiale, elenco delle fonti e note di responsabilità
+• In «Link utili» nuove precisazioni: siti esterni, fonte indicata sotto ogni voce
 • La voce «Tabelle ufficiali» ora si chiama «Tabelle economiche»
 </it-IT>

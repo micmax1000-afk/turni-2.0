@@ -269,13 +269,17 @@ sezione('Altro: due gruppi, pagina Backup, Tabelle');
 {
   const { p, ctx, errori } = await apri({ turni: turniDiProva() });
   await p.click('#tabAltro');
-  const a = await p.evaluate(() => ({ titoli: [...document.querySelectorAll('#sezioneAltro .strumenti-turni-titolo')].map(x => x.textContent).join(','), backupVisibile: !!el('impostazioniBackupContainer').offsetParent, promemoria: el('campoPromemoriaTurno').checked }));
+  const a = await p.evaluate(() => ({ titoli: [...document.querySelectorAll('#sezioneAltro .strumenti-turni-titolo')].filter(x => x.offsetParent).map(x => x.textContent).join(','), backupVisibile: !!el('impostazioniBackupContainer').offsetParent, promemoria: el('campoPromemoriaTurno').checked }));
   ok('Altro: gruppi Utilità, Link e Dati e aiuto con la riga «Impostazioni», backup non più in fondo alla pagina, promemoria spento', a.titoli === 'Utilità,Link,Dati e aiuto' && !a.backupVisibile && !a.promemoria, JSON.stringify(a));
   await p.click('#settingsBackupV4');
   ok('"Backup" apre la sua pagina con telefono e Google Drive, il resto di Altro sparisce', await p.evaluate(() => !!el('btnEsportaBackup').offsetParent && !!el('sezioneBackupDrive').offsetParent && !el('settingsTabelle').offsetParent));
   ok('v3.8.7: backup su Google Drive gratuito, nessun pulsante di acquisto', await p.evaluate(() => !!el('btnSalvaDrive') && !el('btnAcquistaBackupDrive') && !/1,99/.test(el('sezioneBackupDrive').textContent)));
   await p.click('#btnChiudiBackupV4');
   ok('✕ torna ad Altro', await p.evaluate(() => !!el('btnImpostazioniAltro').offsetParent && el('paginaBackupV4').hidden));
+  await p.click('#settingsInfoFonti');
+  ok('"Info e fonti" apre la sua pagina: avviso non ufficiale, fonti e responsabilità, il resto di Altro sparisce', await p.evaluate(() => !el('paginaInfoV4').hidden && !!document.querySelector('#paginaInfoV4 .avviso-non-ufficiale')?.offsetParent && !!document.querySelector('#paginaInfoV4 .lista-fonti-info')?.offsetParent && !el('settingsTabelle').offsetParent));
+  await p.click('#btnChiudiInfoV4');
+  ok('✕ torna ad Altro dalla pagina Info e fonti', await p.evaluate(() => !!el('btnImpostazioniAltro').offsetParent && el('paginaInfoV4').hidden));
   await apriImpostazioniAltro(p); await p.click('#settingsTabelle');
   const t = await p.evaluate(() => ({ hero: document.querySelector('.tabelle-hero-v4')?.textContent.replace(/\s+/g, ' ') || '', righe: document.querySelectorAll('#corpoTabelle .riga-tabelle-v4').length, vecchio: !!document.querySelector('.tabelle-hero-v17') }));
   ok('Tabelle: riquadro azzurro con qualifica e modificati, righe al posto del "Centro parametri"', /Assistente Capo · Lazio/.test(t.hero) && /modificati/.test(t.hero) && t.righe >= 1 && !t.vecchio, JSON.stringify(t));

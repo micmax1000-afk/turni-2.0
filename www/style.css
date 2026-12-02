@@ -2452,12 +2452,14 @@ html[data-tema="scuro"] .report-hero .report-hero-cifra,html[data-tema="scuro"] 
 #rigaTemaColore.aperta b{transform:rotate(90deg)}
 #opzioniTemaColore .riga-tema{border:0!important;padding:4px 0!important}
 #sezioneAltro.mostra-backup > :not(#paginaBackupV4){display:none!important}
-/* v3.8.61 — pagina “Info e fonti” in Altro */
-#sezioneAltro.mostra-info > :not(#paginaInfoFonti){display:none!important}
-#paginaInfoFonti .info-fonti-testo{font-size:.85rem;line-height:1.45;margin:0 0 4px;color:var(--testo)}
-#paginaInfoFonti .info-fonti-sezione{font-size:.74rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--testo-tenue);margin:14px 2px 6px}
-#paginaInfoFonti .info-fonti-riga{cursor:default}
-#paginaInfoFonti .piede-altro{margin:14px 0 0}
+/* v3.8.62 — pagina “Info e fonti” in Altro */
+#sezioneAltro.mostra-info > :not(#paginaInfoV4){display:none!important}
+#paginaInfoV4{padding-bottom:24px}
+#paginaInfoV4 .avviso-non-ufficiale{background:var(--tipo-mattina);border-radius:10px;padding:10px 12px;margin:0 0 6px}
+html[data-tema="scuro"] #paginaInfoV4 .avviso-non-ufficiale{background:#3B3427;color:#F2E3C4}
+#paginaInfoV4 .lista-fonti-info{padding-left:1.2em;margin:4px 0 10px}
+#paginaInfoV4 .lista-fonti-info li{margin:4px 0}
+#paginaInfoV4 .piede-altro{margin:14px 0 0}
 #paginaBackupV4 #sezioneBackup,#paginaBackupV4 #sezioneBackupDrive{border:1px solid var(--bordo);border-radius:14px;box-shadow:none;padding:12px;margin:0 0 10px}
 #paginaBackupV4 #sezioneBackup h2,#paginaBackupV4 #sezioneBackupDrive h3,#paginaBackupV4 #sezioneBackupDrive h2{font-size:.74rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--testo-tenue);margin:0 0 6px}
 #paginaBackupV4 #statoBackup{background:#E8EEFD;border:1px solid #C3D2F7;border-radius:12px;padding:8px 10px;font-weight:700;color:#1B2238;margin:0 0 10px}

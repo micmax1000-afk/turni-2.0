@@ -553,13 +553,13 @@ function rigaLink(l, personale){
 }
 function htmlLink(){
   const miei = U.link || [];
-  return testaUt('Link utili', 'Pagine ufficiali: si aprono nel browser', '')
-    + `<div class="ut-corpo">`
+  return testaUt('Link utili', 'Siti esterni: si aprono nel browser', '')
+    + `<div class="ut-corpo"><p class="ut-nota">Questa app non è affiliata né gestita dagli enti proprietari dei siti qui sotto. La fonte è indicata sotto ogni voce.</p>`
     + GRUPPI_LINK.map((g, gi) => (gi === 1 ? htmlNormativa() : '') + `<p class="ut-tit">${g.titolo}</p>`
       + `<div class="ut-lista">${g.link.map(l => rigaLink(l)).join('')}</div>`).join('')
     + `<p class="ut-tit ut-tit-azione">I tuoi link <button type="button" data-ut="nuovo-link">＋ Link</button></p>`
     + (miei.length ? `<div class="ut-lista">${miei.map(l => rigaLink(l, true)).join('')}</div>` : `<p class="ut-vuoto">Aggiungi i siti che usi di più: il tuo sindacato, l'ufficio, la mensa…</p>`)
-    + `<p class="ut-nota">Si aprono i siti ufficiali, con i loro dati aggiornati. I risultati di Crimnet non hanno valore legale e possono arrivare con qualche giorno di ritardo rispetto alla denuncia.</p></div>`;
+    + `<p class="ut-nota">Si aprono i siti originali, con i loro dati aggiornati. I risultati di Crimnet non hanno valore legale e possono arrivare con qualche giorno di ritardo rispetto alla denuncia.</p></div>`;
 }
 function apriEditorLink(id){
   const l = id ? (U.link || []).find(x => x.id === id) : { id: null, titolo: '', url: '' };
