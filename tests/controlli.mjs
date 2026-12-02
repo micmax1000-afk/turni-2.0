@@ -949,7 +949,7 @@ sezione('v3.8.19: Link utili, tasto indietro, note che si salvano da sole');
   await p.fill('#editorUt [data-campo="titolo"]', 'Sindacato'); await p.fill('#editorUt [data-campo="url"]', 'www.siulp.it');
   await p.click('[data-ut="salva-link"]');
   ok('un link mio: «www.siulp.it» diventa https://www.siulp.it/', await p.evaluate(() => U.link.length === 1 && U.link[0].url === 'https://www.siulp.it/'));
-  ok('in Controlli non c\'è più il campo targa o telaio', await p.evaluate(() => !document.getElementById('utTargaCopia') && !!document.querySelector('#paginaUt a[href^="https://crimnet"]')));
+  ok('il campo targa o telaio non c\'è più e restano i tre siti essenziali', await p.evaluate(() => !document.getElementById('utTargaCopia') && !!document.querySelector('#paginaUt a[href^="https://www.finanze.gov.it"]') && !!document.querySelector('#paginaUt a[href^="https://siulp.it/category"]') && !!document.querySelector('#paginaUt a[href^="https://sap-nazionale.org"]')));
   // Cerca nelle leggi: API open data di Normattiva (qui finta)
   const richieste = [];
   const attoFinto = i => ({ descrizioneAtto: 'LEGGE 2 dicembre 2025, n. ' + i, titoloAtto: '[Titolo di prova ' + i + '. (25G0018' + (i % 10) + ')  ]', dataGU: '2025-12-02', codiceRedazionale: '25G0018' + (i % 10) });
