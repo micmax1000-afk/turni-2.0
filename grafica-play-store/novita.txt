@@ -1,5 +1,5 @@
 <it-IT>
-• La pagina «Info e fonti» è più completa: avviso app non ufficiale, elenco delle fonti e note di responsabilità
-• In «Link utili» nuove precisazioni: siti esterni, fonte indicata sotto ogni voce
+• «Link utili» più essenziale: addizionali IRPEF, contratto di lavoro (SIULP e SAP) e Cerca nelle leggi
+• La pagina «Info e fonti» con avviso app non ufficiale, elenco delle fonti e responsabilità
 • La voce «Tabelle ufficiali» ora si chiama «Tabelle economiche»
 </it-IT>
