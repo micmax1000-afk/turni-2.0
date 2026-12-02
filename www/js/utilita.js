@@ -534,17 +534,10 @@ document.addEventListener('click', e => {
 
 // ── v3.8.19: Link utili (Altro → Link utili): pagine ufficiali, con la fonte sotto ──
 const GRUPPI_LINK = [
-  { titolo: 'Controlli', link: [
-    { titolo: 'Crimnet – banche dati', testo: 'Veicoli rubati (targa o telaio), documenti rubati o smarriti', fonte: 'Ministero dell\u2019Interno', url: 'https://crimnet.dcpc.interno.gov.it/crimnet/', icona: 'occhio' },
-    { titolo: 'PRADO – documenti originali', testo: 'Modelli dei documenti d\'identità e di viaggio europei, per riconoscere i falsi', fonte: 'Consiglio dell\'Unione europea', url: 'https://www.consilium.europa.eu/prado/it/prado-start-page.html', icona: 'tessera' }
-  ] },
   { titolo: 'Stipendio e contratto', link: [
     { titolo: 'Addizionali regionali e comunali IRPEF', testo: 'Aliquote di ogni Regione e di ogni Comune', fonte: 'MEF – Dipartimento delle Finanze', url: 'https://www.finanze.gov.it/it/fiscalita/fiscalita-regionale-e-locale/', icona: 'euro' },
     { titolo: 'Contratto di lavoro – SIULP', testo: 'Testi del contratto e della contrattazione', fonte: 'SIULP', url: 'https://siulp.it/category/contrattazione/contratto/', icona: 'lista' },
     { titolo: 'Contratto di lavoro – SAP', testo: 'I contratti', fonte: 'SAP – Sindacato Autonomo di Polizia', url: 'https://sap-nazionale.org/2023/i-contratti/', icona: 'lista' }
-  ] },
-  { titolo: 'Viaggi', link: [
-    { titolo: 'Viaggiare Sicuri', testo: 'Avvisi e documenti richiesti per ogni Paese', fonte: 'Ministero degli Affari Esteri', url: 'https://www.viaggiaresicuri.it/', icona: 'mappa' }
   ] }
 ];
 function urlSicuro(u){ const t = String(u || '').trim(); if(!t) return ''; const c = /^https?:\/\//i.test(t) ? t : 'https://' + t; try{ const x = new URL(c); return /^https?:$/.test(x.protocol) ? x.href : ''; }catch(e){ return ''; } }
@@ -555,11 +548,12 @@ function htmlLink(){
   const miei = U.link || [];
   return testaUt('Link utili', 'Siti esterni: si aprono nel browser', '')
     + `<div class="ut-corpo"><p class="ut-nota">Questa app non è affiliata né gestita dagli enti proprietari dei siti qui sotto. La fonte è indicata sotto ogni voce.</p>`
-    + GRUPPI_LINK.map((g, gi) => (gi === 1 ? htmlNormativa() : '') + `<p class="ut-tit">${g.titolo}</p>`
+    + GRUPPI_LINK.map(g => `<p class="ut-tit">${g.titolo}</p>`
       + `<div class="ut-lista">${g.link.map(l => rigaLink(l)).join('')}</div>`).join('')
+    + htmlNormativa()
     + `<p class="ut-tit ut-tit-azione">I tuoi link <button type="button" data-ut="nuovo-link">＋ Link</button></p>`
     + (miei.length ? `<div class="ut-lista">${miei.map(l => rigaLink(l, true)).join('')}</div>` : `<p class="ut-vuoto">Aggiungi i siti che usi di più: il tuo sindacato, l'ufficio, la mensa…</p>`)
-    + `<p class="ut-nota">Si aprono i siti originali, con i loro dati aggiornati. I risultati di Crimnet non hanno valore legale e possono arrivare con qualche giorno di ritardo rispetto alla denuncia.</p></div>`;
+    + `<p class="ut-nota">Si aprono i siti originali, con i loro dati aggiornati. I contenuti di questi siti non hanno valore legale: fa fede sempre la fonte ufficiale.</p></div>`;
 }
 function apriEditorLink(id){
   const l = id ? (U.link || []).find(x => x.id === id) : { id: null, titolo: '', url: '' };
