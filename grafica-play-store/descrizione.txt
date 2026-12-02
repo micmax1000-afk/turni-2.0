@@ -2,13 +2,16 @@
 Turni, indennità, cedolino e agenda per la Polizia di Stato. Tutto gratis.
 
 === DESCRIZIONE COMPLETA (max 4000 caratteri) ===
+⚠️ APP INDIPENDENTE E NON UFFICIALE
+Questa app NON rappresenta e non è affiliata né approvata dalla Polizia di Stato, dal Ministero dell'Interno, da NoiPA o da altri enti governativi. È un progetto personale di uno sviluppatore indipendente. I calcoli sono stime indicative: fa fede solo il cedolino ufficiale.
+
 Turni & Accessorio PS è l'app gratuita per organizzare turni, indennità e assenze, pensata per il personale della Polizia di Stato. Calcola da sola ore, indennità e una stima di quanto arriva sul conto.
 
 TURNI E CALENDARIO
-- Calendario a colori con diario (e note di servizio per ogni giorno), mese o anno
-- Turnazione automatica (quinta, settimana corta o lunga, sequenze tue) oppure «Riempi più giorni»: scegli il turno e tocca i giorni
-- Agenda con filtri, ricerca e eventi insieme ai turni
-- Detta a voce: «domani mattino con buono pasto», «lunedì dentista alle 15 con promemoria», anche senza internet
+- Calendario a colori con diario e note di servizio per ogni giorno
+- Turnazione automatica (quinta, settimana corta o lunga, sequenze tue) oppure «Riempi più giorni»
+- Agenda con filtri, ricerca ed eventi insieme ai turni
+- Detta a voce turni ed eventi, anche senza internet
 - Eventi e promemoria personali, festività e tasto Annulla
 - Esporta i turni in Google Calendar
 
@@ -17,10 +20,10 @@ ORE, INDENNITÀ E STIPENDIO
 - Straordinario, rientri, missioni, ordine pubblico, servizio esterno, controllo territorio, reperibilità e buoni pasto
 - Quanto arriva sul conto ogni mese, con lordo, tasse e netto
 - Cedolino stimato voce per voce, tredicesima e statistiche dell'anno
-- Tabelle economiche aggiornate dal sito, modificabili a mano
+- Tabelle economiche basate su fonti pubbliche, modificabili a mano
 
 ASSENZE
-- Congedo ordinario calcolato dagli anni di servizio, permessi, recupero riposo e festivo, L.104, donazione sangue, ore studio e altro
+- Congedo calcolato dagli anni di servizio, permessi, recuperi, L.104, donazione sangue e altro
 - Quanto ti resta, sempre aggiornato, con le scadenze
 
 UTILITÀ DI SERVIZIO
@@ -29,10 +32,20 @@ UTILITÀ DI SERVIZIO
 - Cambi turno con i colleghi: chi deve a chi
 - Gestione veicolo: uscite, km, carburante e anomalie
 
-LINK UTILI E NORMATIVA
-- Collegamenti ai siti ufficiali (Crimnet, PRADO, Viaggiare Sicuri, addizionali MEF, contratto)
-- Codice penale, procedura penale, TULPS, Codice della strada, Legge 121/1981 e Regolamento di servizio sempre aggiornati su Normattiva
+LINK UTILI (SITI UFFICIALI)
+- Addizionali regionali e comunali IRPEF (MEF – Dipartimento delle Finanze): https://www.finanze.gov.it/it/fiscalita/fiscalita-regionale-e-locale/
+- Contratto di lavoro – SIULP: https://siulp.it/category/contrattazione/contratto/
+- Contratto di lavoro – SAP: https://sap-nazionale.org/2023/i-contratti/
+- Codici e norme su Normattiva (Istituto Poligrafico e Zecca dello Stato): https://www.normattiva.it
 - Cerca nelle leggi: scrivi una parola e trovi le leggi su Normattiva, con filtri per tipo e data
+
+FONTI UFFICIALI DEI VALORI (CON LINK)
+I valori usati nei calcoli (stipendi, straordinario, indennità, aliquote) provengono da fonti pubbliche, consultabili sui siti ufficiali:
+- D.P.R. 24 marzo 2025 n. 53 (stipendi, straordinario, indennità), Legge 199/2025 Bilancio 2026 (IRPEF e detrazioni), D.Lgs. 95/2017 art. 214 TUIR (riduzione IRPEF): testi su https://www.normattiva.it
+- Accordo comparto Sicurezza-Difesa 2025–2027 ed elemento FESI 2025 (cambio turno, produttività collettiva): https://progetti.creationstudio.workers.dev/tabelle-turni.html#fonti
+- Agenzia delle Entrate, risposta n. 173/2026: https://www.agenziaentrate.gov.it
+- Contributi previdenziali: circolari NoiPA (https://www.noipa.mef.gov.it) e Difesa (https://www.difesa.it)
+- Elenco completo e aggiornato con i link diretti: https://progetti.creationstudio.workers.dev/tabelle-turni.html#fonti
 
 E ANCORA
 - Promemoria del turno e widget per la schermata Home
@@ -41,7 +54,7 @@ E ANCORA
 - Apertura guidata: in pochi passi l'app è pronta
 
 PRIVACY PRIMA DI TUTTO
-Tutti i tuoi dati restano sul tuo telefono. Nessuna pubblicità, nessun tracciamento, nessuna registrazione.
+Tutti i tuoi dati restano sul tuo telefono. Nessuna pubblicità, nessun tracciamento, nessuna registrazione. Informativa: https://progetti.creationstudio.workers.dev/privacy-turni.html
 
-IMPORTANTE
-Questa è un'app indipendente, non ufficiale e non affiliata alla Polizia di Stato né ad alcun ente pubblico. I valori delle tabelle retributive sono stati reperiti da fonti pubbliche disponibili online e possono contenere errori o non essere aggiornati: verifica sempre i dati sul tuo cedolino ufficiale prima di prendere decisioni economiche o personali. L'autore declina ogni responsabilità per incongruenze o danni derivanti dall'uso dell'app. Le norme si aprono sul sito ufficiale Normattiva (Istituto Poligrafico e Zecca dello Stato).
+LIMITAZIONE DI RESPONSABILITÀ
+Questa app non è un ente governativo e non fornisce informazioni ufficiali. I valori possono contenere errori o non essere aggiornati: verifica sempre i dati sul tuo cedolino ufficiale e sui siti istituzionali prima di prendere decisioni economiche o personali. L'autore declina ogni responsabilità per incongruenze o danni derivanti dall'uso dell'app.
