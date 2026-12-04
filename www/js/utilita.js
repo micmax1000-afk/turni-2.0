@@ -58,7 +58,6 @@ function paginaUt(livello){
     p.setAttribute('role', 'dialog'); p.setAttribute('aria-modal', 'true');
     document.body.appendChild(p);
     p.addEventListener('click', clicUt); p.addEventListener('input', inputUt); p.addEventListener('change', inputUt);
-    p.addEventListener('submit', e => { if(e.target.id === 'utFormLeggi'){ e.preventDefault(); cercaNelleLeggi(1, true); } });
   }
   return p;
 }
@@ -78,7 +77,7 @@ function chiudiPaginaUt(livello, _forzato){
 function renderPaginaUt(){
   if(!utStato.pagina) return;
   const p = paginaUt(1); p.hidden = false;
-  const f = { scadenze: htmlScadenze, note: htmlNote, scambi: htmlScambi, veicolo: htmlVeicolo, link: htmlLink }[utStato.pagina];
+  const f = { scadenze: htmlScadenze, note: htmlNote, scambi: htmlScambi, veicolo: htmlVeicolo }[utStato.pagina];
   const cercaFocus = document.activeElement && document.activeElement.id === 'utCercaNote';
   p.innerHTML = f ? f() : '';
   if(cercaFocus){ const c = el('utCercaNote'); if(c){ c.focus(); c.setSelectionRange(c.value.length, c.value.length); } }
@@ -354,7 +353,6 @@ async function dettaInCampo(nome, soloNumero, bottone, campoDiretto){
 function clicUt(e){
   const b = e.target.closest('[data-ut]');
   if(!b) return;
-  if(clicLinkUt(b)) return;
   const a = b.dataset.ut, id = b.dataset.id, ed = utStato.editor;
   const livello = b.closest('#editorUt') ? 2 : 1;
   switch(a){
@@ -532,60 +530,6 @@ document.addEventListener('click', e => {
   if(t === 'uscita') apriEditorUscita(id); else if(t === 'nota') apriEditorNota(id); else if(t === 'scambio') apriEditorScambio(id); else if(t === 'scadenza'){ apriUtilita('scadenze'); apriEditorScadenza(id); }
 }, true);
 
-// ── v3.8.19: Link utili (Altro → Link utili): pagine ufficiali, con la fonte sotto ──
-const GRUPPI_LINK = [
-  { titolo: 'Stipendio e contratto', link: [
-    { titolo: 'Addizionali regionali e comunali IRPEF', testo: 'Aliquote di ogni Regione e di ogni Comune', fonte: 'MEF – Dipartimento delle Finanze', url: 'https://www.finanze.gov.it/it/fiscalita/fiscalita-regionale-e-locale/', icona: 'euro' },
-    { titolo: 'Contratto di lavoro – SIULP', testo: 'Testi del contratto e della contrattazione', fonte: 'SIULP', url: 'https://siulp.it/category/contrattazione/contratto/', icona: 'lista' },
-    { titolo: 'Contratto di lavoro – SAP', testo: 'I contratti', fonte: 'SAP – Sindacato Autonomo di Polizia', url: 'https://sap-nazionale.org/2023/i-contratti/', icona: 'lista' }
-  ] }
-];
-function urlSicuro(u){ const t = String(u || '').trim(); if(!t) return ''; const c = /^https?:\/\//i.test(t) ? t : 'https://' + t; try{ const x = new URL(c); return /^https?:$/.test(x.protocol) ? x.href : ''; }catch(e){ return ''; } }
-function rigaLink(l, personale){
-  return `<a class="ut-riga ut-link" href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer"><span class="ut-ic">${ic(l.icona || 'globo')}</span><span class="ut-t"><b>${escapeHtml(l.titolo)}</b>${l.testo ? `<small>${escapeHtml(l.testo)}</small>` : ''}<small class="ut-fonte">${personale ? escapeHtml(new URL(l.url).hostname) : 'Fonte: ' + escapeHtml(l.fonte)}</small></span>${personale ? `<button type="button" class="ut-link-mod" data-ut="apri-link" data-id="${l.id}" aria-label="Modifica">${ic('matita')}</button>` : `<i aria-hidden="true">↗</i>`}</a>`;
-}
-function htmlLink(){
-  const miei = U.link || [];
-  return testaUt('Link utili', 'Siti esterni: si aprono nel browser', '')
-    + `<div class="ut-corpo"><p class="ut-nota">Questa app non è affiliata né gestita dagli enti proprietari dei siti qui sotto. La fonte è indicata sotto ogni voce.</p>`
-    + GRUPPI_LINK.map(g => `<p class="ut-tit">${g.titolo}</p>`
-      + `<div class="ut-lista">${g.link.map(l => rigaLink(l)).join('')}</div>`).join('')
-    + htmlNormativa()
-    + `<p class="ut-tit ut-tit-azione">I tuoi link <button type="button" data-ut="nuovo-link">＋ Link</button></p>`
-    + (miei.length ? `<div class="ut-lista">${miei.map(l => rigaLink(l, true)).join('')}</div>` : `<p class="ut-vuoto">Aggiungi i siti che usi di più: il tuo sindacato, l'ufficio, la mensa…</p>`)
-    + `<p class="ut-nota">Si aprono i siti originali, con i loro dati aggiornati. I contenuti di questi siti non hanno valore legale: fa fede sempre la fonte ufficiale.</p></div>`;
-}
-function apriEditorLink(id){
-  const l = id ? (U.link || []).find(x => x.id === id) : { id: null, titolo: '', url: '' };
-  if(!l) return;
-  utStato.editor = { tipo: 'link', bozza: JSON.parse(JSON.stringify(l)), originale: JSON.stringify(l) };
-  const p = paginaUt(2); p.hidden = false;
-  p.innerHTML = testaUt(l.id ? 'Link' : 'Nuovo link', '', `<button type="button" class="ut-pri" data-ut="salva-link">Salva</button>`)
-    + `<div class="ut-corpo"><div class="ut-box"><label class="ut-campo">Nome<input data-campo="titolo" value="${escapeHtml(l.titolo)}" placeholder="es. Sindacato" maxlength="40"></label>`
-    + `<label class="ut-campo">Indirizzo<input data-campo="url" value="${escapeHtml(l.url)}" placeholder="es. www.sito.it" inputmode="url" autocapitalize="off"></label></div>`
-    + (l.id ? `<button type="button" class="ut-elimina" data-ut="elimina-link">${ic('cestino')} Elimina link</button>` : '') + `</div>`;
-}
-function clicLinkUt(b){
-  const a = b.dataset.ut, ed = utStato.editor;
-  if(a === 'nuovo-link'){ apriEditorLink(null); return true; }
-  if(a === 'leggi-altri'){ cercaNelleLeggi((utStato.leggi.pagina || 1) + 1); return true; }
-  if(a === 'leggi-ordine' || a === 'leggi-tipo'){ const st = statoLeggi(); if(a === 'leggi-ordine') st.ordine = b.dataset.v; else st.tipo = b.dataset.v; cercaNelleLeggi(1); return true; }
-  if(a === 'leggi-chiudi'){ utStato.leggi = null; const i = el('utCercaLeggi'); if(i) i.value = ''; disegnaLeggi(); return true; }
-  if(a === 'stella-norma'){ const id = b.dataset.id; const p = new Set(U.preferitiNorme || []); if(p.has(id)) p.delete(id); else p.add(id); U.preferitiNorme = [...p]; salvaUtilita(); const l = el('utListaNorme'); if(l) l.innerHTML = righeNorme(); return true; }
-  if(a === 'apri-link'){ apriEditorLink(b.dataset.id); return true; }
-  if(a === 'salva-link'){
-    const l = ed.bozza, url = urlSicuro(l.url);
-    if(!l.titolo.trim()){ mostraToast('Dai un nome al link.', 'avviso'); return true; }
-    if(!url){ mostraToast('Indirizzo non valido.', 'avviso'); return true; }
-    l.url = url; l.titolo = l.titolo.trim();
-    U.link = U.link || [];
-    if(!l.id){ l.id = idUt('lk'); U.link.push(l); } else Object.assign(U.link.find(x => x.id === l.id), l);
-    salvaUtilita(); chiudiPaginaUt(2, true); renderPaginaUt(); return true;
-  }
-  if(a === 'elimina-link'){ mostraConferma('Eliminare questo link?', () => { U.link = (U.link || []).filter(x => x.id !== ed.bozza.id); salvaUtilita(); chiudiPaginaUt(2, true); renderPaginaUt(); }); return true; }
-  return false;
-}
-
 // ── v3.8.19: chiudere un editor: le note si salvano da sole, il resto chiede se ci sono modifiche ──
 function editorModificato(){
   const ed = utStato.editor; if(!ed) return false;
@@ -640,97 +584,6 @@ function inizializzaIndietro(){
   });
 }
 
-// ── v3.8.20: Normativa in Link utili: collegamenti diretti ai testi ufficiali, ricerca e preferiti ──
-// Nessun testo copiato: ogni voce apre il testo (vigente su Normattiva, o il PDF indicato).
-const NORME = [
-  { id: 'cp', titolo: 'Codice penale', testo: 'R.D. 19 ottobre 1930, n. 1398 – testo vigente', fonte: 'Normattiva', url: 'https://www.normattiva.it/eli/id/1930/10/26/030U1398/CONSOLIDATED', parole: 'reati pene' },
-  { id: 'cpp', titolo: 'Codice di procedura penale', testo: 'D.P.R. 22 settembre 1988, n. 447 – testo vigente', fonte: 'Normattiva', url: 'https://www.normattiva.it/eli/id/1988/10/24/088G0492/CONSOLIDATED', parole: 'arresto fermo perquisizione' },
-  { id: 'tulps', titolo: 'TULPS', testo: 'Testo unico delle leggi di pubblica sicurezza – R.D. 18 giugno 1931, n. 773', fonte: 'Normattiva', url: 'https://www.normattiva.it/eli/id/1931/06/26/031U0773/CONSOLIDATED', parole: 'pubblica sicurezza licenze armi' },
-  { id: 'regtulps', titolo: 'Regolamento del TULPS', testo: 'R.D. 6 maggio 1940, n. 635 – testo vigente', fonte: 'Normattiva', url: 'https://www.normattiva.it/eli/id/1940/06/26/040U0635/CONSOLIDATED', parole: 'regolamento esecuzione pubblica sicurezza' },
-  { id: 'cds', titolo: 'Codice della strada', testo: 'D.Lgs. 30 aprile 1992, n. 285 – testo vigente', fonte: 'Normattiva', url: 'https://www.normattiva.it/eli/id/1992/05/18/092G0306/CONSOLIDATED', parole: 'circolazione sanzioni veicoli patente' },
-  { id: 'l121', titolo: 'Legge 121/1981', testo: 'Nuovo ordinamento dell\u2019Amministrazione della pubblica sicurezza – testo vigente', fonte: 'Normattiva', url: 'https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1981-04-01;121', parole: 'ordinamento polizia di stato riforma' },
-  { id: 'dpr782', titolo: 'Regolamento di servizio – D.P.R. 782/1985', testo: 'Regolamento di servizio dell\u2019Amministrazione della pubblica sicurezza – testo vigente', fonte: 'Normattiva', url: 'https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.repubblica:decreto:1985;782', parole: 'regolamento servizio doveri' },
-  { id: 'normattiva', titolo: 'Normattiva – tutte le leggi', testo: 'Cerca qualsiasi legge in vigore', fonte: 'Istituto Poligrafico e Zecca dello Stato', url: 'https://www.normattiva.it/', parole: 'leggi decreti' }
-];
-function righeNorme(){
-  const pref = new Set(U.preferitiNorme || []);
-  const lista = NORME.slice().sort((a, b) => (pref.has(b.id) ? 1 : 0) - (pref.has(a.id) ? 1 : 0));
-  return lista.map(n => `<div class="ut-riga ut-norma${pref.has(n.id) ? ' preferita' : ''}"><a class="ut-norma-link" href="${escapeHtml(n.url)}" target="_blank" rel="noopener noreferrer"><span class="ut-ic">${ic('libro')}</span><span class="ut-t"><b>${escapeHtml(n.titolo)}</b><small>${escapeHtml(n.testo)}</small><small class="ut-fonte">Fonte: ${escapeHtml(n.fonte)}</small></span></a>`
-    + `<button type="button" class="ut-stella" data-ut="stella-norma" data-id="${n.id}" aria-pressed="${pref.has(n.id)}" aria-label="${pref.has(n.id) ? 'Togli dai preferiti' : 'Aggiungi ai preferiti'}">${pref.has(n.id) ? '★' : '☆'}</button></div>`).join('');
-}
-function htmlNormativa(){
-  return `<p class="ut-tit">Normativa</p><div class="ut-lista" id="utListaNorme">${righeNorme()}</div>${htmlCercaLeggi()}`;
-}
-
-// ── «Cerca nelle leggi»: ricerca per parola con le API open data di Normattiva (IPZS, licenza CC BY-NC 4.0) ──
-// Solo l'elenco degli atti trovati; il testo si apre sempre sul sito ufficiale. Nulla viene salvato.
-const API_NORMATTIVA = 'https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/ricerca/semplice';
-const LEGGI_PER_PAGINA = 10;
-function statoLeggi(){ return utStato.leggi || (utStato.leggi = { testo: '', pagina: 0, atti: [], totale: 0, stato: '', richiesta: 0, ordine: 'recente', tipo: '', tipi: [], tutti: 0 }); }
-function maiuscolaIniziale(t){ t = String(t || '').toLowerCase(); return t.charAt(0).toUpperCase() + t.slice(1); }
-function attoDaApi(a){
-  const titolo = String(a.titoloAtto || '').replace(/^\[|\]$/g, '').replace(/\s*\(\w{8,}\)\s*\]?\s*$/, '').replace(/\s+/g, ' ').trim();
-  const nome = maiuscolaIniziale(String(a.descrizioneAtto || '').replace(/\s+/g, ' ').trim()) || 'Atto';
-  const ok = /^\d{4}-\d{2}-\d{2}$/.test(a.dataGU || '') && /^[\w]+$/.test(a.codiceRedazionale || '');
-  const url = ok ? `https://www.normattiva.it/atto/caricaDettaglioAtto?atto.dataPubblicazioneGazzetta=${a.dataGU}&atto.codiceRedazionale=${a.codiceRedazionale}` : 'https://www.normattiva.it/';
-  return { url, titolo: nome, testo: titolo, icona: 'libro', fonte: 'Normattiva' };
-}
-// Nomi brevi dei tipi di atto che Normattiva restituisce nei filtri
-const TIPI_LEGGI = { PLE: 'Leggi', PLL: 'D.Lgs.', PDL: 'D.L.', PPR: 'D.P.R.', PRD: 'R.D.', PRL: 'R.D.L.', PLC: 'Leggi cost.', COS: 'Costituzione' };
-async function cercaNelleLeggi(pagina, nuova){
-  const st = statoLeggi(), inp = el('utCercaLeggi');
-  const testo = nuova ? (inp ? inp.value : '').trim() : st.testo;
-  if(testo.length < 3){ Object.assign(st, { stato: 'corto', atti: [], totale: 0, tipi: [] }); disegnaLeggi(); return; }
-  if(inp) inp.blur();
-  const id = ++st.richiesta;
-  if(nuova) Object.assign(st, { tipo: '', tipi: [], tutti: 0 });
-  Object.assign(st, { testo, stato: 'carica' }); if(pagina === 1){ st.atti = []; st.totale = 0; }
-  disegnaLeggi();
-  try{
-    const ctrl = typeof AbortController === 'function' ? new AbortController() : null;
-    const t = setTimeout(() => ctrl && ctrl.abort(), 20000);
-    const corpo = { testoRicerca: testo, orderType: st.ordine, paginazione: { paginaCorrente: pagina, numeroElementiPerPagina: LEGGI_PER_PAGINA } };
-    if(st.tipo) corpo.filtriMap = { codice_tipo_provvedimento: st.tipo };
-    const r = await fetch(API_NORMATTIVA, { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: ctrl ? ctrl.signal : undefined, body: JSON.stringify(corpo) });
-    clearTimeout(t);
-    if(id !== st.richiesta) return;
-    if(r.status === 204){ Object.assign(st, { stato: 'ok', totale: 0, pagina: 1 }); disegnaLeggi(); return; }
-    if(!r.ok) throw new Error('HTTP ' + r.status);
-    const d = await r.json();
-    if(id !== st.richiesta) return;
-    st.atti = st.atti.concat((d.listaAtti || []).map(attoDaApi));
-    Object.assign(st, { stato: 'ok', totale: d.numeroAttiTrovati || st.atti.length, pagina });
-    if(!st.tipo && pagina === 1){ // i filtri per tipo si prendono dalla ricerca senza filtro, così restano tutti visibili
-      st.tutti = st.totale;
-      st.tipi = ((d.facetMap && d.facetMap.codice_tipo_provvedimento) || []).filter(f => f && f.codice && f.valore > 0)
-        .map(f => ({ codice: String(f.codice), nome: TIPI_LEGGI[f.codice] || maiuscolaIniziale(f.descrizione), n: f.valore }));
-    }
-  }catch(e){ if(id === st.richiesta) st.stato = navigator.onLine === false ? 'offline' : 'errore'; }
-  disegnaLeggi();
-}
-function righeLeggi(){
-  const st = statoLeggi();
-  if(st.stato === 'corto') return `<p class="ut-vuoto">Scrivi almeno 3 lettere.</p>`;
-  if(st.stato === 'offline') return `<p class="ut-vuoto">Serve internet per cercare su Normattiva.</p>`;
-  if(st.stato === 'errore') return `<p class="ut-vuoto">Normattiva non risponde in questo momento. Riprova più tardi.</p>`;
-  if(!st.stato) return '';
-  const chip = (azione, v, testo, attivo) => `<button type="button" class="ut-chip${attivo ? ' attivo' : ''}" data-ut="${azione}" data-v="${escapeHtml(v)}" aria-pressed="${attivo}">${testo}</button>`;
-  let h = `<div class="ut-leggi-testa"><span>${st.stato === 'carica' && !st.atti.length ? 'Cerco su Normattiva…' : `${numeroIt0(st.totale)} ${st.totale === 1 ? 'atto trovato' : 'atti trovati'}`}</span><button type="button" class="ut-leggi-chiudi" data-ut="leggi-chiudi">✕ Chiudi</button></div>`;
-  h += `<div class="ut-leggi-filtri">${chip('leggi-ordine', 'recente', 'Più recenti', st.ordine === 'recente')}${chip('leggi-ordine', 'vecchio', 'Più vecchie', st.ordine === 'vecchio')}</div>`;
-  if(st.tipi.length > 1) h += `<div class="ut-leggi-filtri">${chip('leggi-tipo', '', `Tutti <b>${numeroIt0(st.tutti)}</b>`, !st.tipo)}${st.tipi.map(t => chip('leggi-tipo', t.codice, `${escapeHtml(t.nome)} <b>${numeroIt0(t.n)}</b>`, st.tipo === t.codice)).join('')}</div>`;
-  if(st.stato === 'ok' && !st.atti.length) return h + `<p class="ut-vuoto">Nessuna legge trovata con «${escapeHtml(st.testo)}».</p>`;
-  if(st.atti.length) h += `<div class="ut-lista">${st.atti.map(a => rigaLink(a)).join('')}</div>`;
-  if(st.stato === 'carica' && st.atti.length) h += `<p class="ut-vuoto">Cerco su Normattiva…</p>`;
-  else if(st.atti.length < st.totale) h += `<button type="button" class="ut-chip ut-leggi-altri" data-ut="leggi-altri">Mostra altri ${Math.min(LEGGI_PER_PAGINA, st.totale - st.atti.length)}</button>`;
-  if(st.atti.length > 3) h += `<button type="button" class="ut-leggi-chiudi ut-leggi-chiudi-fondo" data-ut="leggi-chiudi">✕ Chiudi i risultati</button>`;
-  return h;
-}
-function disegnaLeggi(){ const b = el('utRisultatiLeggi'); if(b) b.innerHTML = righeLeggi(); }
-function htmlCercaLeggi(){
-  const st = statoLeggi();
-  return `<p class="ut-tit">Cerca nelle leggi</p><form id="utFormLeggi" class="ut-cerca ut-cerca-leggi" role="search">${ic('cerca')}<input type="search" id="utCercaLeggi" enterkeyhint="search" autocomplete="off" placeholder="Una parola, es. perquisizione" value="${escapeHtml(st.testo)}" maxlength="80"><button type="submit" class="ut-chip">Cerca</button></form>`
-    + `<div id="utRisultatiLeggi">${righeLeggi()}</div><p class="ut-nota">Le norme si aprono sul sito ufficiale: tocca ☆ per mettere in cima quelle che usi di più. «Cerca nelle leggi» cerca in tutte le leggi pubblicate su Normattiva (serve internet). La parola viene inviata a Normattiva: non scrivere dati personali. Dati: Normattiva – Istituto Poligrafico e Zecca dello Stato, licenza CC BY-NC 4.0.</p>`;
-}
 // Altro: «Impostazioni» si apre e si chiude con un tocco (promemoria, widget, tema, tabelle)
 document.addEventListener('click', e => {
   const b = e.target.closest && e.target.closest('#btnImpostazioniAltro');
