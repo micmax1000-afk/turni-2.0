@@ -1,5 +1,5 @@
 <it-IT>
-• «Link utili» più essenziale: addizionali IRPEF, contratto di lavoro (SIULP e SAP) e Cerca nelle leggi
-• La pagina «Info e fonti» con avviso app non ufficiale, elenco delle fonti e responsabilità
+• La sezione «Link utili» non fa più parte dell'app: le fonti ufficiali sono descritte nella scheda del Play Store
+• La pagina «Info e fonti» resta in Altro, con l'avviso app non ufficiale
 • La voce «Tabelle ufficiali» ora si chiama «Tabelle economiche»
 </it-IT>

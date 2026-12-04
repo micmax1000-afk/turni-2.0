@@ -270,7 +270,7 @@ sezione('Altro: due gruppi, pagina Backup, Tabelle');
   const { p, ctx, errori } = await apri({ turni: turniDiProva() });
   await p.click('#tabAltro');
   const a = await p.evaluate(() => ({ titoli: [...document.querySelectorAll('#sezioneAltro .strumenti-turni-titolo')].filter(x => x.offsetParent).map(x => x.textContent).join(','), backupVisibile: !!el('impostazioniBackupContainer').offsetParent, promemoria: el('campoPromemoriaTurno').checked }));
-  ok('Altro: gruppi Utilità, Link e Dati e aiuto con la riga «Impostazioni», backup non più in fondo alla pagina, promemoria spento', a.titoli === 'Utilità,Link,Dati e aiuto' && !a.backupVisibile && !a.promemoria, JSON.stringify(a));
+  ok('Altro: gruppi Utilità e Dati e aiuto (la sezione Link non c\'è più) con la riga «Impostazioni», backup non più in fondo alla pagina, promemoria spento', a.titoli === 'Utilità,Dati e aiuto' && !a.backupVisibile && !a.promemoria, JSON.stringify(a));
   await p.click('#settingsBackupV4');
   ok('"Backup" apre la sua pagina con telefono e Google Drive, il resto di Altro sparisce', await p.evaluate(() => !!el('btnEsportaBackup').offsetParent && !!el('sezioneBackupDrive').offsetParent && !el('settingsTabelle').offsetParent));
   ok('v3.8.7: backup su Google Drive gratuito, nessun pulsante di acquisto', await p.evaluate(() => !!el('btnSalvaDrive') && !el('btnAcquistaBackupDrive') && !/1,99/.test(el('sezioneBackupDrive').textContent)));
@@ -933,48 +933,11 @@ sezione('v3.9: Utilità (scadenze, note, cambi, veicolo)');
 }
 
 // ───────────────────────────────────────
-sezione('v3.8.19: Link utili, tasto indietro, note che si salvano da sole');
+sezione('v3.8.19: tasto indietro, note che si salvano da sole');
 {
   const { p, ctx, errori } = await apri({ turni: turniDiProva() });
   await p.waitForTimeout(900);
   await p.evaluate(() => { mostraScheda('altro'); });
-  await p.click('#utilLink');
-  const l = await p.evaluate(() => ({ link: document.querySelectorAll('#paginaUt a.ut-link[target="_blank"]').length, fonti: [...document.querySelectorAll('#paginaUt .ut-fonte')].every(x => /^Fonte: /.test(x.textContent)), irpef: !!document.querySelector('#paginaUt a[href^="https://www.finanze.gov.it"]'), siulp: !!document.querySelector('#paginaUt a[href^="https://siulp.it"]'), sap: !!document.querySelector('#paginaUt a[href^="https://sap-nazionale.org"]') }));
-  ok('Link utili: solo i tre siti essenziali, ognuna con «Fonte: …»', l.link === 3 && l.fonti && l.irpef && l.siulp && l.sap, JSON.stringify(l));
-  await p.click('[data-ut="stella-norma"][data-id="cds"]');
-  ok('stella sul Codice della strada: va in cima ed è salvata', await p.evaluate(() => document.querySelector('#utListaNorme .ut-norma b').textContent === 'Codice della strada' && U.preferitiNorme.includes('cds')));
-  ok('Normativa: niente più «Cerca una norma» e «Apri una legge»', await p.evaluate(() => !document.getElementById('utCercaNorme') && !document.getElementById('utAttoNum') && document.querySelectorAll('#utListaNorme .ut-norma').length === 8 && !!document.getElementById('utCercaLeggi')));
-  ok('nessun link con «utm_source»', await p.evaluate(() => !document.querySelector('#paginaUt a[href*="utm_"]')));
-  await p.click('[data-ut="nuovo-link"]');
-  await p.fill('#editorUt [data-campo="titolo"]', 'Sindacato'); await p.fill('#editorUt [data-campo="url"]', 'www.siulp.it');
-  await p.click('[data-ut="salva-link"]');
-  ok('un link mio: «www.siulp.it» diventa https://www.siulp.it/', await p.evaluate(() => U.link.length === 1 && U.link[0].url === 'https://www.siulp.it/'));
-  ok('il campo targa o telaio non c\'è più e restano i tre siti essenziali', await p.evaluate(() => !document.getElementById('utTargaCopia') && !!document.querySelector('#paginaUt a[href^="https://www.finanze.gov.it"]') && !!document.querySelector('#paginaUt a[href^="https://siulp.it/category"]') && !!document.querySelector('#paginaUt a[href^="https://sap-nazionale.org"]')));
-  // Cerca nelle leggi: API open data di Normattiva (qui finta)
-  const richieste = [];
-  const attoFinto = i => ({ descrizioneAtto: 'LEGGE 2 dicembre 2025, n. ' + i, titoloAtto: '[Titolo di prova ' + i + '. (25G0018' + (i % 10) + ')  ]', dataGU: '2025-12-02', codiceRedazionale: '25G0018' + (i % 10) });
-  await p.route('https://api.normattiva.it/**', r => { const b = JSON.parse(r.request().postData()); richieste.push(b);
-    if(b.testoRicerca === 'guasto') return r.fulfill({ status: 500, body: '' });
-    const pag = b.paginazione.paginaCorrente; r.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify({ facetMap: { codice_tipo_provvedimento: [{ codice: 'PLE', valore: 9, descrizione: 'LEGGE' }, { codice: 'PLL', valore: 3, descrizione: 'DECRETO LEGISLATIVO' }] }, numeroAttiTrovati: 12, listaAtti: Array.from({ length: pag === 1 ? 10 : 2 }, (_, k) => attoFinto((pag - 1) * 10 + k + 1)) }) }); });
-  await p.fill('#utCercaLeggi', 'perquisizione'); await p.press('#utCercaLeggi', 'Enter');
-  await p.waitForFunction(() => document.querySelectorAll('#utRisultatiLeggi .ut-link').length === 10);
-  const rl = await p.evaluate(() => { const a = document.querySelector('#utRisultatiLeggi .ut-link'); return { tit: a.querySelector('b').textContent, sotto: a.querySelector('small').textContent, href: a.href, blank: a.target, conta: document.querySelector('.ut-leggi-testa').textContent }; });
-  ok('Cerca nelle leggi: manda la parola a Normattiva, 10 per pagina dai più recenti', richieste.length === 1 && richieste[0].testoRicerca === 'perquisizione' && richieste[0].orderType === 'recente' && richieste[0].paginazione.numeroElementiPerPagina === 10, JSON.stringify(richieste));
-  ok('risultato: «Legge 2 dicembre 2025, n. 1», titolo pulito, link al testo su Normattiva', rl.tit === 'Legge 2 dicembre 2025, n. 1' && rl.sotto === 'Titolo di prova 1.' && rl.href === 'https://www.normattiva.it/atto/caricaDettaglioAtto?atto.dataPubblicazioneGazzetta=2025-12-02&atto.codiceRedazionale=25G00181' && rl.blank === '_blank' && /12 atti trovati/.test(rl.conta), JSON.stringify(rl));
-  await p.click('[data-ut="leggi-altri"]');
-  await p.waitForFunction(() => document.querySelectorAll('#utRisultatiLeggi .ut-link').length === 12);
-  ok('«Mostra altri»: chiede la pagina 2 e poi il tasto sparisce', richieste[1].paginazione.paginaCorrente === 2 && await p.evaluate(() => !document.querySelector('[data-ut="leggi-altri"]')));
-  await p.click('[data-ut="leggi-tipo"][data-v="PLL"]'); await p.waitForFunction(() => statoLeggi().stato === 'ok');
-  await p.click('[data-ut="leggi-ordine"][data-v="vecchio"]'); await p.waitForFunction(() => statoLeggi().stato === 'ok');
-  ok('filtro «D.Lgs.» e ordine «Più vecchie»: li manda a Normattiva e i bottoni restano tutti', richieste[3].filtriMap.codice_tipo_provvedimento === 'PLL' && richieste[3].orderType === 'vecchio' && await p.evaluate(() => document.querySelectorAll('[data-ut="leggi-tipo"]').length === 3 && document.querySelector('[data-ut="leggi-tipo"][data-v="PLL"]').classList.contains('attivo')), JSON.stringify(richieste[3]));
-  await p.click('.ut-leggi-testa [data-ut="leggi-chiudi"]');
-  ok('«✕ Chiudi»: la lista sparisce e la casella si svuota', await p.evaluate(() => !document.querySelector('#utRisultatiLeggi .ut-link') && el('utCercaLeggi').value === ''));
-  await p.fill('#utCercaLeggi', 'guasto'); await p.click('#utFormLeggi button[type="submit"]');
-  await p.waitForFunction(() => /non risponde/.test(el('utRisultatiLeggi').textContent));
-  ok('Normattiva non risponde → avviso chiaro', true);
-  await p.fill('#utCercaLeggi', 'ab'); await p.press('#utCercaLeggi', 'Enter');
-  ok('meno di 3 lettere: non cerca', richieste.length === 5 && await p.evaluate(() => /almeno 3 lettere/.test(el('utRisultatiLeggi').textContent)));
-  ok('la ricerca nelle leggi non viene salvata', await p.evaluate(() => !localStorage.getItem('simCedolino_utilita_v1').includes('perquisizione')));
   // Nota scritta e chiusa con ✕: si salva da sola
   await p.evaluate(() => { chiudiPaginaUt(1); apriUtilita('note'); });
   await p.click('[data-ut="nuova-nota"]');
