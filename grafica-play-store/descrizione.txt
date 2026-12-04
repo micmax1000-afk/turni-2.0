@@ -32,12 +32,16 @@ UTILITÀ DI SERVIZIO
 - Cambi turno con i colleghi: chi deve a chi
 - Gestione veicolo: uscite, km, carburante e anomalie
 
+LINK UTILI (SITI UFFICIALI)
+- Addizionali regionali e comunali IRPEF (MEF – Dipartimento delle Finanze): https://www.finanze.gov.it/it/fiscalita/fiscalita-regionale-e-locale/
+- Contratto di lavoro – SIULP: https://siulp.it/category/contrattazione/contratto/
+- Contratto di lavoro – SAP: https://sap-nazionale.org/2023/i-contratti/
+- Codici e norme su Normattiva (Istituto Poligrafico e Zecca dello Stato): https://www.normattiva.it
+- Cerca nelle leggi: scrivi una parola e trovi le leggi su Normattiva, con filtri per tipo e data
+
 FONTI UFFICIALI DEI VALORI (CON LINK)
 I valori usati nei calcoli (stipendi, straordinario, indennità, aliquote) provengono da fonti pubbliche, consultabili sui siti ufficiali:
 - D.P.R. 24 marzo 2025 n. 53 (stipendi, straordinario, indennità), Legge 199/2025 Bilancio 2026 (IRPEF e detrazioni), D.Lgs. 95/2017 art. 214 TUIR (riduzione IRPEF): testi su https://www.normattiva.it
-- Codici e norme su Normattiva (Istituto Poligrafico e Zecca dello Stato): https://www.normattiva.it
-- Addizionali regionali e comunali IRPEF (MEF – Dipartimento delle Finanze): https://www.finanze.gov.it/it/fiscalita/fiscalita-regionale-e-locale/
-- Contratti di lavoro: SIULP https://siulp.it/category/contrattazione/contratto/ · SAP https://sap-nazionale.org/2023/i-contratti/
 - Accordo comparto Sicurezza-Difesa 2025–2027 ed elemento FESI 2025 (cambio turno, produttività collettiva): https://progetti.creationstudio.workers.dev/tabelle-turni.html#fonti
 - Agenzia delle Entrate, risposta n. 173/2026: https://www.agenziaentrate.gov.it
 - Contributi previdenziali: circolari NoiPA (https://www.noipa.mef.gov.it) e Difesa (https://www.difesa.it)
