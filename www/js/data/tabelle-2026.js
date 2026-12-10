@@ -6,26 +6,25 @@
 
 window.TurniPSData = window.TurniPSData || {};
 // Versione delle tabelle dentro l'app: il file sul sito (turni/tabelle.json) le sostituisce solo se più nuovo.
-window.TurniPSData.VERSIONE_TABELLE = '2026.10.28';
-window.TurniPSData.AGGIORNAMENTO_TABELLE = '2026-10-28';
+window.TurniPSData.VERSIONE_TABELLE = '2026.12.10';
+window.TurniPSData.AGGIORNAMENTO_TABELLE = '2026-12-10';
 window.TurniPSData.TABELLE_PREDEFINITE = {
-  // Stipendi tabellari annui lordi (12 mensilità) — fonte: D.P.R. 24 marzo 2025, n. 53 (decreto EFFETTIVAMENTE
-  // in vigore, recepimento accordi 2022-2024), Art. 2 comma 3, valori dal 1° gennaio 2024. Questo è il decreto
-  // che si applica davvero oggi in busta paga — l'ipotesi di accordo 2025-2027 (firmata 15/07/2026) non è
-  // ancora stata recepita in un decreto e quindi non è ancora legalmente in vigore.
+  // Stipendi tabellari annui lordi (12 mensilità) — fonte: D.P.R. 24 marzo 2025, n. 53 (recepimento accordi
+  // 2022-2024), Art. 2 comma 3, valori dal 1° gennaio 2024. Sono i valori effettivamente pagati fino al 2026:
+  // il D.P.R. 13 ottobre 2026, n. 226 (GU n. 283 del 4/12/2026, vigente dal 19/12/2026) li ridetermina dal
+  // 1° gennaio 2025, ma gli arretrati 2025-2026 non sono gestiti dall'app, quindi 2025 e 2026 restano a questi valori.
   stipendiAnnuiAttuale: {
     'Agente': 20576.38, 'Agente Scelto': 21211.75, 'Assistente': 21896.00, 'Assistente Capo': 22775.75,
     'Assistente Capo Coordinatore': 23753.25,
     'Vice Sovrintendente': 22824.63, 'Sovrintendente': 23753.25, 'Sovrintendente Capo': 24290.88,
     'Sovrintendente Capo Coordinatore': 25610.50,
-    'Vice Ispettore': 24584.13, 'Ispettore': 25610.50, 'Ispettore Capo': 26099.25,
+    'Vice Ispettore': 24388.63, 'Ispettore': 25610.50, 'Ispettore Capo': 26099.25,
     'Ispettore Superiore': 26881.25, 'Sostituto Commissario': 28054.25, 'Sostituto Commissario Coordinatore': 28934.00,
     'Vice Commissario': 26734.63, 'Commissario': 28934.00, 'Commissario Capo': 29422.75
   },
-  // Tabella PROIETTATA dal 1° gennaio 2027, secondo l'ipotesi di accordo sindacale 2025-2027 firmata 15/07/2026 —
-  // NON ancora ufficialmente in vigore: si applicherà solo dopo il recepimento in un decreto del Presidente
-  // della Repubblica (come è successo per il D.P.R. 53/2025 sopra, con oltre un anno di ritardo dalla firma).
-  // Usala per farti un'idea di cosa cambierà, non come valore certo per oggi.
+  // Stipendi dal 1° gennaio 2027 — fonte: D.P.R. 13 ottobre 2026, n. 226, Art. 2 comma 3 (punto parametrale
+  // 207,51 € annui lordi × parametro). Il decreto è vigente dal 19/12/2026 e i valori includono già l'indennità
+  // di vacanza contrattuale (Art. 2 comma 5), che quindi dal 2027 non va più sommata.
   stipendiAnnui2027: {
     'Agente': 21840.43, 'Agente Scelto': 22514.84, 'Assistente': 23241.12, 'Assistente Capo': 24174.92,
     'Assistente Capo Coordinatore': 25212.47,
@@ -35,7 +34,7 @@ window.TurniPSData.TABELLE_PREDEFINITE = {
     'Ispettore Superiore': 28532.63, 'Sostituto Commissario': 29777.69, 'Sostituto Commissario Coordinatore': 30711.48,
     'Vice Commissario': 28376.99, 'Commissario': 30711.48, 'Commissario Capo': 31230.26
   },
-  // Indennità pensionabile mensile lorda — fonte: stesso D.P.R. 53/2025, Art. 4, dal 1° gennaio 2024. In vigore oggi.
+  // Indennità pensionabile mensile lorda — fonte: D.P.R. 53/2025, Art. 4, dal 1° gennaio 2024. Valida fino al 2026.
   indennitaPensionabileAnnuaAttuale: {
     'Agente': 608.39 * 12, 'Agente Scelto': 644.71 * 12, 'Assistente': 694.06 * 12, 'Assistente Capo': 758.49 * 12,
     'Assistente Capo Coordinatore': 758.49 * 12,
@@ -45,7 +44,8 @@ window.TurniPSData.TABELLE_PREDEFINITE = {
     'Ispettore Superiore': 961.16 * 12, 'Sostituto Commissario': 972.48 * 12, 'Sostituto Commissario Coordinatore': 972.48 * 12,
     'Vice Commissario': 944.43 * 12, 'Commissario': 983.12 * 12, 'Commissario Capo': 993.29 * 12
   },
-  // Proiettata dal 1° gennaio 2027 secondo l'ipotesi di accordo 2025-2027 — non ancora in vigore, vedi nota sopra.
+  // Indennità pensionabile dal 1° gennaio 2027 — D.P.R. 13 ottobre 2026, n. 226, Art. 4 comma 2 (la tabella nel
+  // decreto è un'immagine: importi ripresi da Money.it, da riscontrare sulla tabella ufficiale).
   indennitaPensionabileAnnua2027: {
     'Agente': 648.56 * 12, 'Agente Scelto': 687.28 * 12, 'Assistente': 739.89 * 12, 'Assistente Capo': 808.57 * 12,
     'Assistente Capo Coordinatore': 808.57 * 12,
@@ -59,7 +59,7 @@ window.TurniPSData.TABELLE_PREDEFINITE = {
   // sommarla di nuovo qui la conterebbe due volte. Confermato confrontando una busta paga reale:
   // Stipendio Tabellare (1.452,95) + IIS Conglobata (526,49) = esattamente il valore di stipendiAnnuiAttuale/12.
   iisMensile: 0,
-  // Tariffe orarie straordinario EFFETTIVAMENTE in vigore — fonte: D.P.R. 24 marzo 2025, n. 53, Art. 6, dal 1/1/2024.
+  // Tariffe orarie straordinario pagate fino al 2026 — fonte: D.P.R. 24 marzo 2025, n. 53, Art. 6, dal 1/1/2024.
   straordinarioOrarioAttuale: {
     'Agente':                             { diurno: 12.03, notturnoOFestivo: 13.62, notturnoFestivo: 15.71 },
     'Agente Scelto':                      { diurno: 12.41, notturnoOFestivo: 14.04, notturnoFestivo: 16.20 },
@@ -80,8 +80,8 @@ window.TurniPSData.TABELLE_PREDEFINITE = {
     'Commissario':                        { diurno: 16.91, notturnoOFestivo: 19.13, notturnoFestivo: 22.07 },
     'Commissario Capo':                   { diurno: 17.21, notturnoOFestivo: 19.47, notturnoFestivo: 22.46 }
   },
-  // Tariffe PROIETTATE dal 1° gennaio 2027, secondo l'ipotesi di accordo sindacale 2025-2027 firmata 15/07/2026 —
-  // NON ancora ufficialmente in vigore (serve un decreto di recepimento, come il D.P.R. 53/2025 sopra).
+  // Tariffe orarie dal 1° gennaio 2027 — fonte: D.P.R. 13 ottobre 2026, n. 226, Art. 6 comma 3
+  // (GU n. 283 del 4/12/2026, S.O. n. 44/L, pag. 30). Verificate voce per voce.
   straordinarioOrario2027: {
     'Agente':                             { diurno: 12.77, notturnoOFestivo: 14.45, notturnoFestivo: 16.67 },
     'Agente Scelto':                      { diurno: 13.17, notturnoOFestivo: 14.90, notturnoFestivo: 17.19 },
