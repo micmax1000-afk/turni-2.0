@@ -263,6 +263,49 @@ function pluginGoogleSignInNativo(){
   return (window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform() && window.Capacitor.Plugins && window.Capacitor.Plugins.GoogleSignIn) || null;
 }
 
+// Plugin nativo dell'app (android/.../DriveSilenziosoPlugin.java): chiede a Google un
+// token Drive NUOVO senza mai aprire schermate. Usa AuthorizationClient.authorize():
+// se l'account ha già concesso lo scope drive.file, Google restituisce il token in
+// silenzio; se serve invece un'interazione (consenso revocato, account cambiato...)
+// il plugin rifiuta con SERVE_ACCESSO e NON lancia la schermata di consenso.
+// Il plugin @capawesome/capacitor-google-sign-in 0.1.4 non espone un metodo del genere:
+// il suo authorize() pubblico esiste solo nella futura versione 9.x, non ancora
+// pubblicata su npm, quindi signIn() era l'unica strada e apriva sempre il selettore.
+function pluginDriveSilenzioso(){
+  if(!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform() && window.Capacitor.Plugins)) return null;
+  const plugin = window.Capacitor.Plugins.DriveSilenzioso;
+  return (plugin && typeof plugin.ottieniToken === 'function') ? plugin : null;
+}
+
+// Token Drive senza mai mostrare UI. true = token pronto in tokenAccessoDriveCorrente.
+// Sul web non c'è il plugin nativo: qui si restituisce false e chi chiama usa la strada
+// GIS (requestAccessToken con prompt:''), che è silenziosa quando la sessione Google è viva.
+async function ottieniTokenDriveSilenzioso(){
+  if(tokenAccessoDriveCorrente) return true;
+  if(!navigator.onLine) return false;
+  const silenzioso = pluginDriveSilenzioso();
+  if(!silenzioso) return false;
+  try{
+    const risultato = await silenzioso.ottieniToken({ clientId: GOOGLE_CLIENT_ID });
+    if(risultato && risultato.accessToken){
+      tokenAccessoDriveCorrente = risultato.accessToken;
+      return true;
+    }
+  }catch(e){
+    // SERVE_ACCESSO o errore di rete: il backup automatico salta in silenzio,
+    // il manuale riproverà con signIn(). Mai mostrare UI da qui.
+    console.warn('Token Drive silenzioso non ottenuto:', e && (e.message || e.code || e));
+  }
+  return false;
+}
+
+// Opzioni per la strada web (GIS): prompt:'' = silenzioso se possibile;
+// hint = l'email collegata l'ultima volta, così Google non deve chiedere quale account usare.
+function opzioniTokenDrive(){
+  const email = TurniPSStorage.getItem(CHIAVE_EMAIL_DRIVE);
+  return email ? { prompt: '', hint: email } : { prompt: '' };
+}
+
 let _scriptGoogleWeb = null;
 function caricaScriptGoogleWeb(){
   if(_scriptGoogleWeb) return _scriptGoogleWeb;
@@ -321,6 +364,13 @@ async function richiediAccessoDrive(azione){
     aggiornaStatoDrive('configurazione', 'Il collegamento Google non è configurato o non è ancora pronto.');
     return;
   }
+  // Questa funzione parte solo da un tocco dell'utente (Salva / Ripristina), quindi qui
+  // la schermata di accesso è ammessa — ma solo se la strada silenziosa non è bastata.
+  if(await ottieniTokenDriveSilenzioso()){
+    aggiornaStatoDrive('collegato');
+    azione();
+    return;
+  }
   aggiornaStatoDrive('connessione', 'Connessione a Google Drive in corso…');
   const pluginNativo = pluginGoogleSignInNativo();
   if(pluginNativo){
@@ -328,6 +378,7 @@ async function richiediAccessoDrive(azione){
       const risultato = await pluginNativo.signIn();
       if(risultato && risultato.accessToken){
         tokenAccessoDriveCorrente = risultato.accessToken;
+        if(risultato.email) TurniPSStorage.setItem(CHIAVE_EMAIL_DRIVE, risultato.email);
         aggiornaStatoDrive('collegato');
         azione();
       } else {
@@ -340,7 +391,7 @@ async function richiediAccessoDrive(azione){
     return;
   }
   azioneDrivePendente = azione;
-  tokenClientGoogle.requestAccessToken({ prompt: '' });
+  tokenClientGoogle.requestAccessToken(opzioniTokenDrive());
 }
 
 async function rispostaDriveOk(risposta, operazione){
@@ -555,19 +606,22 @@ async function controllaBackupDriveAutomatico(){
   const CHIAVE_TENTATIVO = 'simCedolino_tentativoBackupAuto_v1';
   if(Date.now() - Number(TurniPSStorage.getItem(CHIAVE_TENTATIVO) || 0) < 6 * 3600000) return;
   TurniPSStorage.setItem(CHIAVE_TENTATIVO, String(Date.now()));
-  const pluginNativo = pluginGoogleSignInNativo();
-  if(pluginNativo){
-    try{
-      const risultato = await pluginNativo.signIn();
-      if(risultato && risultato.accessToken){
-        tokenAccessoDriveCorrente = risultato.accessToken;
-        salvaBackupSuDrive({automatico:true});
-      }
-    }catch(e){ /* nessun account disponibile o accesso annullato: riprova al prossimo avvio */ }
+  // Backup automatico = MAI una schermata: solo il token silenzioso. Se Google vuole
+  // un'interazione (consenso revocato, account cambiato), il backup salta e basta:
+  // lo stato diventa 'ricollega' nella pagina Backup (nessun popup), e l'utente lo
+  // ricollega con un tocco quando vuole. Il prossimo tentativo è tra al massimo 6 ore.
+  if(await ottieniTokenDriveSilenzioso()){
+    salvaBackupSuDrive({automatico:true});
+    return;
+  }
+  if(pluginDriveSilenzioso() || pluginGoogleSignInNativo()){
+    // Strada nativa, ma il token silenzioso non è arrivato: non aprire signIn()
+    // e non usare la strada web (tokenClientGoogle qui è solo il segnaposto 'nativo').
+    aggiornaStatoDrive('ricollega', 'Per il prossimo backup automatico serve ricollegare Google Drive dalla pagina Backup.');
     return;
   }
   azioneDrivePendente = () => salvaBackupSuDrive({automatico:true});
-  tokenClientGoogle.requestAccessToken({prompt:''});
+  tokenClientGoogle.requestAccessToken(opzioniTokenDrive());
 }
 
 function renderSezioneBackupDrive(){
@@ -583,11 +637,12 @@ function renderSezioneBackupDrive(){
   }
   const statoTesto={ok:'✓ Backup confermato da Google Drive',backup:'⏳ Salvataggio in corso…',collegato:'✓ Account Google collegato',connessione:'⏳ Collegamento a Google…',offline:'⚠ Offline — operazione rimandata',ripristino:'⏳ Lettura da Drive…',errore:'⚠ Operazione non riuscita',ricollega:'🔑 È necessario ricollegare Google',negato:'⚠ Permesso Google negato',configurazione:'⚙️ Configurazione Google mancante',non_collegato:'Non ancora collegato'}[stato]||stato;
   const auto=TurniPSStorage.getItem(CHIAVE_BACKUP_DRIVE_AUTO)==='1';
-  box.innerHTML=`<h3>☁️ Backup su Google Drive</h3><p class="sotto-titolo">${statoTesto}</p>${messaggio?`<p class="sotto-titolo">${messaggio}</p>`:''}${ultimo?`<p class="sotto-titolo">Ultimo backup confermato: ${new Date(ultimo).toLocaleString('it-IT')}</p>`:''}<div class="u-flex-gap-08"><button class="btn-primario" id="btnSalvaDrive" type="button">☁️ Salva su Drive</button><button class="btn-secondario" id="btnRipristinaDrive" type="button">📥 Ripristina da Drive</button></div><label class="campo-modale campo-riga"><input type="checkbox" id="chkBackupDriveAuto"${auto?' checked':''}> Salva automaticamente ogni ${GIORNI_TRA_BACKUP_DRIVE} giorni</label><p class="sotto-titolo">Ogni salvataggio crea una copia nuova: nessuna copia viene sovrascritta. Si conservano le ultime ${MAX_COPIE_BACKUP_DRIVE}, le più vecchie vengono cancellate da Drive.</p><button class="btn-secondario" id="btnScollegaDrive" type="button">Scollega</button>`;
+  const emailDrive=TurniPSStorage.getItem(CHIAVE_EMAIL_DRIVE)||'';
+  box.innerHTML=`<h3>☁️ Backup su Google Drive</h3><p class="sotto-titolo">${statoTesto}</p>${emailDrive?`<p class="sotto-titolo">Account: ${emailDrive}</p>`:''}${messaggio?`<p class="sotto-titolo">${messaggio}</p>`:''}${ultimo?`<p class="sotto-titolo">Ultimo backup confermato: ${new Date(ultimo).toLocaleString('it-IT')}</p>`:''}<div class="u-flex-gap-08"><button class="btn-primario" id="btnSalvaDrive" type="button">☁️ Salva su Drive</button><button class="btn-secondario" id="btnRipristinaDrive" type="button">📥 Ripristina da Drive</button></div><label class="campo-modale campo-riga"><input type="checkbox" id="chkBackupDriveAuto"${auto?' checked':''}> Salva automaticamente ogni ${GIORNI_TRA_BACKUP_DRIVE} giorni</label><p class="sotto-titolo">Ogni salvataggio crea una copia nuova: nessuna copia viene sovrascritta. Si conservano le ultime ${MAX_COPIE_BACKUP_DRIVE}, le più vecchie vengono cancellate da Drive.</p><button class="btn-secondario" id="btnScollegaDrive" type="button">Scollega</button>`;
   const salva=el('btnSalvaDrive'); if(salva) salva.addEventListener('click',()=>richiediAccessoDrive(()=>salvaBackupSuDrive()));
   const ripristina=el('btnRipristinaDrive'); if(ripristina) ripristina.addEventListener('click',()=>richiediAccessoDrive(()=>ripristinaBackupDaDrive()));
   const chk=el('chkBackupDriveAuto'); if(chk) chk.addEventListener('change',()=>{ TurniPSStorage.setItem(CHIAVE_BACKUP_DRIVE_AUTO, chk.checked ? '1' : '0'); });
-  const scollega=el('btnScollegaDrive'); if(scollega) scollega.addEventListener('click',()=>{ tokenAccessoDriveCorrente=null; TurniPSStorage.removeItem(CHIAVE_ID_FILE_DRIVE); aggiornaStatoDrive('non_collegato','Google Drive scollegato. I dati locali non sono stati modificati.'); });
+  const scollega=el('btnScollegaDrive'); if(scollega) scollega.addEventListener('click',()=>{ tokenAccessoDriveCorrente=null; TurniPSStorage.removeItem(CHIAVE_ID_FILE_DRIVE); TurniPSStorage.removeItem(CHIAVE_EMAIL_DRIVE); aggiornaStatoDrive('non_collegato','Google Drive scollegato. I dati locali non sono stati modificati.'); });
 }
 
 function analizzaBackup(dati){
@@ -815,6 +870,10 @@ const CHIAVE_MESSAGGIO_BACKUP_DRIVE = 'simCedolino_messaggioBackupDrive_v1';
 const GIORNI_TRA_BACKUP_DRIVE = 3;
 
 const CHIAVE_ID_FILE_DRIVE = 'simCedolino_idFileDrive_v1';
+// Email dell'account Google collegato l'ultima volta con signIn(): serve solo come
+// hint per la strada web e per mostrare quale account usa il backup silenzioso.
+// Non è un token e non dà accesso da sola.
+const CHIAVE_EMAIL_DRIVE = 'simCedolino_emailDrive_v1';
 // Data di ultima modifica del file su Drive nel momento in cui QUESTO telefono l'ha scritto o ripristinato:
 // se su Drive risulta diversa, il file è stato cambiato altrove e non va sovrascritto di nascosto.
 const CHIAVE_MODIFICA_DRIVE = 'simCedolino_modificaDrive_v1';
