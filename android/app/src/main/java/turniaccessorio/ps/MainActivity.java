@@ -19,6 +19,8 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(AvvisoEventoPlugin.class);
         // "Detta a voce": la voce diventa testo con il riconoscimento di Android.
         registerPlugin(VocePlugin.class);
+        // Backup Drive silenzioso: token Google senza selettore account (vedi DriveSilenziosoPlugin).
+        registerPlugin(DriveSilenziosoPlugin.class);
         super.onCreate(savedInstanceState);
         svuotaCacheDopoAggiornamento();
     }
