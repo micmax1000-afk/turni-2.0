@@ -3676,3 +3676,25 @@ html[data-tema="scuro"] .mese-congedo-riga .scp-importo.attivo{color:#FF8A80}
 .mese-ind-box-v4 .scp-corpo p{font-size:.76rem;margin-bottom:6px}
 .mese-ind-box-v4 .scp-campo{margin:6px 0;font-size:.82rem}
 .mese-ind-box-v4 .scp-campo input{height:34px;width:100px}
+
+/* ---------- Pieghevoli: cerniera (requisiti Play Tier 3, aprile 2027) ---------- */
+/* Senza queste regole il layout a colonna unica attraverserebbe la piega:
+   su un pieghevole a due segmenti il testo e le celle del calendario
+   potrebbero finire sotto la cerniera. Le regole usano le variabili
+   d'ambiente dei segmenti di schermo: i browser che non le supportano
+   ignorano semplicemente il blocco. */
+@media (screen-spanning: single-fold-vertical) {
+  /* Cerniera verticale: il contenuto resta nel segmento sinistro, largo
+     quanto lo schermo esterno, e non attraversa mai la piega. */
+  .documento, .barra-schede {
+    max-width: env(viewport-segment-width 0 0);
+    margin-left: 0;
+    margin-right: auto;
+  }
+}
+@media (screen-spanning: single-fold-horizontal) {
+  /* Cerniera orizzontale: il contenuto scorre e supera la piega solo
+     scorrendo, quindi basta evitare che la barra delle schede resti
+     incollata a cavallo della cerniera. */
+  .barra-schede { position: static; }
+}
