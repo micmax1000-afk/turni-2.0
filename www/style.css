@@ -185,7 +185,7 @@ body.calendario-senza-colori .giorno-cella.riposo-giorno .giorno-numero{ color: 
 .pannello-turno-header{ display:flex; justify-content:space-between; align-items:center; padding:14px 18px; border-bottom:1px solid var(--bordo); }
 .pannello-turno-header h2{ margin:0; font-size:1.05rem; }
 .pannello-turno-corpo{ padding:14px 18px; display:flex; flex-direction:column; gap:10px; }
-.pannello-turno-footer{ display:flex; justify-content:flex-end; gap:10px; padding:14px 18px; border-top:1px solid var(--bordo); position:sticky; bottom:0; background: var(--pannello); }
+.pannello-turno-footer{ display:flex; justify-content:flex-end; gap:10px; padding:14px 18px calc(14px + env(safe-area-inset-bottom)); border-top:1px solid var(--bordo); position:sticky; bottom:0; background: var(--pannello); }
 .campo-modale{ display:flex; flex-direction:column; gap:6px; font-size:0.9rem; color: var(--testo-tenue); margin-bottom:4px; }
 .campo-modale[hidden]{ display:none!important; }
 .valore-automatico{
@@ -379,7 +379,7 @@ body.calendario-senza-colori .giorno-cella.riposo-giorno .giorno-numero{ color: 
 
 .pannello-turno-inline{border-radius:12px}
 .pannello-turno-footer{gap:8px}
-@media(max-width:600px){.pannello-turno-header{padding:12px}.pannello-turno-corpo{padding:10px}.pannello-turno-footer{padding:10px;display:grid;grid-template-columns:1fr 1.4fr}.pannello-turno-footer button{min-height:46px}.griglia-check{grid-template-columns:1fr}.editor-sezione summary{padding:12px}}
+@media(max-width:600px){.pannello-turno-header{padding:12px}.pannello-turno-corpo{padding:10px}.pannello-turno-footer{padding:10px 10px calc(10px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 1.4fr}.pannello-turno-footer button{min-height:46px}.griglia-check{grid-template-columns:1fr}.editor-sezione summary{padding:12px}}
 
 /* =========================================================
    CALENDARIO V3 — leggibilità mobile + badge di servizio
