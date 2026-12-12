@@ -53,7 +53,7 @@ h3{ font-family: var(--font-display); font-weight:600; }
 .btn-icona:hover{ background: var(--carta); border-color: var(--gallone); }
 
 /* ---------- LAYOUT ---------- */
-.documento{ max-width:900px; margin:0 auto; padding:22px 16px 60px; }
+.documento{ max-width:900px; margin:0 auto; padding:calc(22px + env(safe-area-inset-top)) 16px 60px; }
 
 .barra-schede{
   position: sticky; top:0; z-index:50; display:flex; flex-direction:column; align-items:center;
@@ -1679,7 +1679,7 @@ html[data-tema="scuro"] .btn-aggiungi-tratteggiato{background:#1E2A44;border-col
    =========================================================*/
 #pannelloTurno.editor-giorno:not([hidden]){position:fixed;inset:0;z-index:95;margin:0;border:0;border-radius:0;background:var(--pannello);overflow-y:auto;display:flex;flex-direction:column;max-width:none}
 @media(min-width:700px){#pannelloTurno.editor-giorno:not([hidden]){left:50%;width:560px;transform:translateX(-50%);box-shadow:0 0 0 100vmax rgba(0,0,0,.35)}}
-.editor-giorno-testa{position:sticky;top:0;z-index:2;background:var(--pannello);gap:10px;justify-content:flex-start!important}
+.editor-giorno-testa{position:sticky;top:0;z-index:2;background:var(--pannello);gap:10px;justify-content:flex-start!important;padding-top:calc(14px + env(safe-area-inset-top))}
 .editor-giorno-titolo{flex:1;min-width:0}
 .editor-giorno-titolo h2{font-size:1.02rem!important;margin:0}
 .editor-giorno-titolo small{display:block;color:var(--testo-tenue,#6B7280);font-size:.8rem;margin-top:1px}
@@ -1803,7 +1803,7 @@ html[data-tema="scuro"] .anteprima-classificazione.anteprima-giorno .et-str{back
 .benvenuto{position:fixed;inset:0;z-index:97;background:var(--pannello);overflow-y:auto;display:flex;flex-direction:column;padding:0 18px}
 .benvenuto[hidden]{display:none}
 @media(min-width:700px){.benvenuto{left:50%;width:560px;transform:translateX(-50%);box-shadow:0 0 0 100vmax rgba(0,0,0,.35)}}
-.benvenuto-testa{display:flex;align-items:center;justify-content:space-between;padding:16px 0 6px;position:sticky;top:0;background:var(--pannello);z-index:1}
+.benvenuto-testa{display:flex;align-items:center;justify-content:space-between;padding:calc(16px + env(safe-area-inset-top)) 0 6px;position:sticky;top:0;background:var(--pannello);z-index:1}
 .benvenuto-punti{display:flex;gap:6px}
 .benvenuto-punti i{width:28px;height:6px;border-radius:3px;background:var(--bordo)}
 .benvenuto-punti i.attivo{background:#1D5FE0}
